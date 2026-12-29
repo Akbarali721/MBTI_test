@@ -1,262 +1,256 @@
-"""Kundalik o‘zbekcha vaziyatlarga moslangan 24 ta MBTI uslubidagi savol.
+"""Xarakterim: kelishilgan 24 ta o‘zbekcha savol (TZ-3B).
 
-Tahrir: 2026-09-19. Bu savollar sinov uchun yozilgan; mahalliy auditoriyada
-psixometrik tekshiruvdan o‘tgan so‘rovnoma sifatida taqdim etilmaydi.
-
-Mavjud import, ro‘yxat nomi, tuple tuzilishi va o‘lchovlar tartibi saqlangan.
-Har o‘lchovga 6 savol, har savolga 4 javob berilgan. Javoblarning mazmuniy
-yo‘nalishi E -> I, S -> N, T -> F, J -> P tartibida: avval birinchi tomonga
-kuchliroq, keyin yumshoqroq; so‘ng ikkinchi tomonga yumshoqroq va kuchliroq.
-Haqiqiy ball og‘irliklari bu faylda emas; integratsiyada ularni tekshirish kerak.
-
-Eski izohga ko‘ra, `app/seed/personality_placeholders.py` bankni qarama-qarshi
-juftlar bilan 48 taga kengaytiradi. U fayl bu tahrirda ko‘rilmagan. Asl savol va
-uning mazmunan takror juftini bitta sessiyaga tushirmaslik tanlash kodida
-tekshiriladi; bu faylning o‘zi tanlash tartibini o‘zgartirmaydi.
+Har yo‘nalishga 6 savol: EI, SN, TF, JP.
+Javoblar tartibi: A/B — birinchi qutb, C/D — ikkinchi qutb.
+Mavjud import, o‘zgaruvchi nomi va tuple tuzilishi saqlangan.
+Bu savollar ilmiy validatsiyadan o‘tgan psixologik diagnostika emas.
 """
 
 from app.models.enums import PersonalityDimension
 
-# (savol matni, dimension, 4 ta javob matni)
 PERSONALITY_QUESTIONS_UZ: list[tuple[str, PersonalityDimension, list[str]]] = [
+    # E / I — muloqot va ichki mulohaza
     (
-        "Majburiy ishlaringiz tugadi, bir soat bo‘sh vaqtingiz bor. Uni qanday o‘tkazishni xohlaysiz?",
+        "Bir haftalik ish yoki o‘qishdan keyin bo‘sh vaqtingiz paydo bo‘ldi. Qanday dam olishni afzal ko‘rasiz?",
         PersonalityDimension.EI,
         [
-            "Butun vaqtni do‘stlar bilan suhbatlashib",
-            "Ko‘proq suhbatlashib, ozgina yolg‘iz dam olib",
-            "Ko‘proq yolg‘iz dam olib, ozgina suhbatlashib",
-            "Butun vaqtni yolg‘iz, yoqtirgan mashg‘ulotim bilan",
+            "Do‘stlar bilan uchrashib, vaqtni birga o‘tkazishni.",
+            "Bir-ikki yaqinim bilan suhbatlashishni.",
+            "Avval yolg‘iz dam olib, keyin yaqinlarim bilan gaplashishni.",
+            "Tinch joyda o‘zim yoqtirgan mashg‘ulot bilan shug‘ullanishni.",
         ],
     ),
     (
-        "Do‘stingizning davrasida notanish tengdoshlaringiz bor. Suhbatga odatda qanday qo‘shilasiz?",
+        "Xayolingizga qiziqarli bir fikr keldi. Uni qanday rivojlantirish sizga qulayroq?",
         PersonalityDimension.EI,
         [
-            "Odatda birinchi bo‘lib gap boshlayman",
-            "Ko‘proq o‘zim gap boshlayman, ba’zan kutaman",
-            "Ko‘proq boshqalar boshlashini kutaman, ba’zan o‘zim boshlayman",
-            "Odatda boshqalar gap boshlagach qo‘shilaman",
+            "Bir nechta odam bilan muhokama qilib, yangi fikrlar olaman.",
+            "Bir yaqinim bilan maslahatlashaman.",
+            "Avval o‘zim o‘ylab, keyin kimdandir fikr so‘rayman.",
+            "Avval fikrni mustaqil ravishda batafsil ishlab chiqaman.",
         ],
     ),
     (
-        "Xayolingizga yangi g‘oya keldi. Uni o‘zingiz uchun aniqlashtirishga nima yordam beradi?",
+        "Bir nechta odam biror mavzuda suhbatlashyapti. Odatda o‘zingizni qanday tutasiz?",
         PersonalityDimension.EI,
         [
-            "Birov bilan gaplashish davomida fikrimni shakllantirish",
-            "Ko‘proq muhokama qilish, keyin o‘zim o‘ylash",
-            "Ko‘proq o‘zim o‘ylash, keyin muhokama qilish",
-            "Avval yolg‘iz o‘ylab, fikrimni shakllantirish",
+            "Faol gaplashaman, suhbatga yangi mavzular qo‘shaman.",
+            "Suhbatga tez-tez qo‘shilib, fikrimni bildiraman.",
+            "Ko‘proq tinglayman, fikrim bo‘lsa aytaman.",
+            "Asosan tinglashni va boshqalarning fikrini kuzatishni afzal ko‘raman.",
         ],
     ),
     (
-        "Siz kutgan yaxshi xabar keldi. Uni yaqinlaringizga qachon aytgingiz keladi?",
+        "O‘zingiz qiziqqan yangi ko‘nikmani o‘rganmoqchisiz. Qanday o‘rganish sizga qulay?",
         PersonalityDimension.EI,
         [
-            "Darhol aytib, quvonchimni bo‘lishgim keladi",
-            "Odatda tezroq aytaman, ba’zan o‘zim uchun vaqt ajrataman",
-            "Odatda avval o‘zim quvonaman, keyin aytaman",
-            "Avval ancha vaqt o‘zim his qilib, keyin bo‘lishgim keladi",
+            "Guruhda, boshqalar bilan fikr almashib o‘rganish.",
+            "Bir tanishim bilan birga o‘rganish.",
+            "Mustaqil o‘rganib, kerak bo‘lsa maslahat so‘rash.",
+            "O‘zim izlanib, mustaqil mashq qilish.",
         ],
     ),
     (
-        "Yoqtirgan mavzuingizni o‘rganishda guruh bilan ham, mustaqil ham ishlash mumkin. Qaysi muhit sizga qulayroq?",
+        "Siz uzoq kutgan yaxshi xabarni eshitdingiz. Birinchi nima qilishni xohlaysiz?",
         PersonalityDimension.EI,
         [
-            "Asosan guruh bilan birga o‘rganish",
-            "Ko‘proq guruh bilan, ayrim qismlarini mustaqil o‘rganish",
-            "Ko‘proq mustaqil, ayrim qismlarini guruh bilan o‘rganish",
-            "Asosan mustaqil o‘rganish",
+            "Quvonchimni bir nechta yaqinim bilan bo‘lishishni.",
+            "Eng yaqin odamimga darhol aytishni.",
+            "Biroz vaqt o‘tib, yaqinimga aytishni.",
+            "Avval bu xursandchilikni o‘zimcha his qilishni.",
         ],
     ),
     (
-        "Uchrashuvga kimlarni chaqirishni o‘zingiz tanlaysiz. Sizga qanday davra yoqimliroq?",
+        "Sizga biror vazifa berildi. Uni yolg‘iz yoki boshqalar bilan bajarish imkoningiz bor. Qaysi usul sizga qulayroq?",
         PersonalityDimension.EI,
         [
-            "Turli tanishlarim qatnashadigan katta davra",
-            "Kichik davradan ko‘ra kattaroq davra",
-            "Katta davradan ko‘ra bir necha yaqin do‘st",
-            "Faqat bir yaqin do‘st bilan suhbat",
+            "Bir nechta odam bilan birga ishlash.",
+            "Bitta hamkor bilan vazifani bajarish.",
+            "Asosan mustaqil ishlab, kerak bo‘lsa maslahatlashish.",
+            "Vazifani boshidan oxirigacha mustaqil bajarish.",
         ],
     ),
+    # S / N — ma'lumotga e'tibor
     (
-        "Yangi ilovadan foydalanishni o‘rganmoqchisiz. Qanday tushuntirish sizga qulayroq?",
+        "Sizga ilgari bilmagan bir mavzuni tushuntirishyapti. Qanday tushuntirish sizga qulayroq?",
         PersonalityDimension.SN,
         [
-            "Avval aniq misolda qadam-baqadam ko‘rsatish",
-            "Ko‘proq aniq misollar, ozroq umumiy tushuntirish",
-            "Ko‘proq umumiy tushuntirish, keyin aniq misollar",
-            "Avval ishlash tamoyili va qismlarning bog‘liqligini tushuntirish",
+            "Avval amalda qanday bajarilishini ko‘rsatishsa.",
+            "Hayotiy misollar orqali tushuntirishsa.",
+            "Avval umumiy mazmunini tushuntirib, keyin misollar keltirishsa.",
+            "Asosiy g‘oya va boshqa mavzular bilan bog‘liqligini tushuntirishsa.",
         ],
     ),
     (
-        "Yaqiningiz yangi xonasini ko‘rsatyapti. E’tiboringiz avval nimaga tushadi?",
+        "Kimdir sizga ilgari eshitmagan yangi bir g‘oya haqida gapirdi. Sizni birinchi nima qiziqtiradi?",
         PersonalityDimension.SN,
         [
-            "Hozirgi jihozlar va ularning aniq joylashuviga",
-            "Ko‘proq hozirgi holatiga, keyin boshqa imkoniyatlariga",
-            "Ko‘proq boshqa imkoniyatlariga, keyin hozirgi holatiga",
-            "Bu joydan yana qanday foydalanish mumkinligiga",
+            "Bu g‘oya amalda qanday ishlashi.",
+            "Uni qo‘llab ko‘rganlar qanday natija olgani.",
+            "Bu g‘oyani yana qayerlarda ishlatish mumkinligi.",
+            "Undan kelajakda qanday yangi imkoniyatlar paydo bo‘lishi.",
         ],
     ),
     (
-        "Ko‘rgan voqeangizni do‘stingizga aytyapsiz. Odatda nimaga ko‘proq urg‘u berasiz?",
+        "O‘zingizga esda qolgan bir voqeani boshqalarga aytib bermoqchisiz. Odatda nimadan boshlaysiz?",
         PersonalityDimension.SN,
         [
-            "Kim nima qilgani va aniq tafsilotlariga",
-            "Ko‘proq tafsilotlariga, keyin umumiy mazmuniga",
-            "Ko‘proq umumiy mazmuniga, ayrim tafsilotlari bilan",
-            "Voqeaning umumiy ma’nosi va boshqa holatlar bilan bog‘liqligiga",
+            "Voqea qayerda va qachon bo‘lganidan.",
+            "Voqeada sodir bo‘lgan asosiy hodisalardan.",
+            "Voqeaning umumiy mazmunidan.",
+            "Bu voqea nimani anglatishi yoki undan qanday xulosa chiqarganimdan.",
         ],
     ),
     (
-        "Ishda yoki o‘qishda bir holat qayta-qayta uchrayapti. Uni tushunish uchun nimadan boshlaysiz?",
+        "Ish, o‘qish yoki boshqa mashg‘ulotingizda yangi tartib joriy qilindi. Sizni birinchi nima qiziqtiradi?",
         PersonalityDimension.SN,
         [
-            "Har safar aynan nima bo‘lganini alohida ko‘rib chiqaman",
-            "Avval aniq holatlarni, keyin ular orasidagi bog‘liqlikni ko‘raman",
-            "Avval umumiy bog‘liqlikni, keyin alohida holatlarni ko‘raman",
-            "Holatlarni birlashtiradigan umumiy sababni izlashdan boshlayman",
+            "Endi aniq nimalar qilish kerakligi.",
+            "Oldingi tartibdan qanday amaliy farqi borligi.",
+            "Nima uchun bunday o‘zgarish kiritilgani.",
+            "Bu o‘zgarish kelajakda yana qanday imkoniyatlar ochishi mumkinligi.",
         ],
     ),
     (
-        "Tanish ishni yana bajarishingiz kerak. Usulni o‘zingiz tanlasangiz, nimaga ko‘proq moyilsiz?",
+        "Sizga ilgari ko‘rmagan bir suratni ko‘rsatishdi. Birinchi nimaga e'tibor berasiz?",
         PersonalityDimension.SN,
         [
-            "Tajribamda ishlagan usulni yana qo‘llashga",
-            "Asosan tanish usulga, ayrim yangi yo‘llarni sinashga",
-            "Asosan yangi yo‘llarni sinashga, tanish usuldan ham foydalanishga",
-            "Ishni bajarishning yangicha yo‘lini izlashga",
+            "Suratda kimlar va nimalar borligiga.",
+            "Suratdagi mayda tafsilotlarga.",
+            "Suratning umumiy mazmuniga.",
+            "Suratdagi narsalar bir-biri bilan qanday bog‘langaniga.",
         ],
     ),
     (
-        "Yaqiningiz bir g‘oyasini aytyapti. Qaysi tomonini ko‘proq bilgingiz keladi?",
+        "Bir xil muammo bir necha marta takrorlandi. Vaziyatni tushunish uchun nimaga ko‘proq e'tibor berasiz?",
         PersonalityDimension.SN,
         [
-            "Hozir uni amalda qanday bajarish mumkinligini",
-            "Ko‘proq amaliy tomonini, keyin kelajak imkoniyatlarini",
-            "Ko‘proq kelajak imkoniyatlarini, keyin amaliy tomonini",
-            "Bu g‘oya kelajakda yana qanday imkoniyatlar ochishini",
+            "Har safar aynan nima sodir bo‘lganiga.",
+            "Muammo takrorlangan paytdagi o‘xshash holatlarga.",
+            "Bu holatlarni bir-biri bilan nima bog‘lab turganiga.",
+            "Muammoning ortida qanday umumiy sabab yoki qonuniyat bo‘lishi mumkinligiga.",
         ],
     ),
+    # T / F — qarordagi mezonlar
     (
-        "Do‘stingiz ikki o‘quv kursidan birini tanlamoqchi. Maslahat berishda nimani ustun qo‘yasiz?",
+        "Sizga ikkita yaxshi ish taklif qilishdi. Qaysi jihat qaroringizga ko‘proq ta'sir qiladi?",
         PersonalityDimension.TF,
         [
-            "Kurslarning solishtiriladigan sharoiti va natijalarini",
-            "Do‘stimning qadriyatlarini ham o‘ylab, amaliy natijalarni",
-            "Amaliy natijalarni ham o‘ylab, do‘stimning shaxsiy qadriyatlarini",
-            "Do‘stim uchun nimaning shaxsan muhim va mazmunli ekanini",
+            "Maosh, ish sharoiti va aniq imkoniyatlar.",
+            "Qaysi ishda kasbiy o‘sish imkoniyati ko‘proqligi.",
+            "Qaysi jamoada o‘zimni qulay his qilishim.",
+            "Qaysi ish shaxsiy qadriyatlarim va qiziqishlarimga yaqinligi.",
         ],
     ),
     (
-        "Tengdoshingiz bilan kelishmovchilikni hal qilyapsiz. Siz uchun qaysi mezon ustunroq?",
+        "Do‘stingiz biror muammo haqida maslahat so‘radi. Odatda suhbatni qanday boshlaysiz?",
         PersonalityDimension.TF,
         [
-            "Yechimning dalillar va izchil mezonlarga mosligi",
-            "Ehtiyojlarni ham o‘ylab, dalillar va izchil mezonlarga ko‘proq tayanaman",
-            "Dalillarni ham o‘ylab, tomonlarning ehtiyojlariga ko‘proq tayanaman",
-            "Yechimda tomonlarning shaxsiy ehtiyojlari hisobga olinishi",
+            "Muammoning sababini aniqlashga kirishaman.",
+            "Uni hal qilish uchun mavjud variantlarni aytaman.",
+            "Avval uning vaziyatini yaxshiroq tushunishga harakat qilaman.",
+            "Avval uni tinglab, ruhiy qo‘llab-quvvatlashga harakat qilaman.",
         ],
     ),
     (
-        "Do‘stingiz qilgan ishiga fikringizni so‘radi. Rostini hurmat bilan aytishda nimaga ko‘proq e’tibor berasiz?",
+        "Do‘stlaringiz bilan dam olish uchun ikkita joydan birini tanlashingiz kerak. Siz uchun nima muhimroq?",
         PersonalityDimension.TF,
         [
-            "Fikrimning aniq va asosli tushuntirilishiga",
-            "Gapimning ta’sirini ham o‘ylab, ko‘proq tahlilning aniqligiga",
-            "Aniq tahlilga ham, ko‘proq gapim unga qanday yetib borishiga",
-            "Fikrimni uning holati va hislarini hisobga olib yetkazishga",
+            "Qaysi joyga borish qulayroq ekanligi.",
+            "Qaysi joy narxi va sharoiti bo‘yicha yaxshiroqligi.",
+            "Qaysi joy ko‘pchilikka ko‘proq yoqishi.",
+            "Qaysi joy barcha do‘stlarimning xohishlariga mos kelishi.",
         ],
     ),
     (
-        "Bir xil vazifadagi ikki kishining sharoiti har xil. Ishni taqsimlashda nimaga ko‘proq tayanasiz?",
+        "Bir nechta odam bilan muhim masalani hal qilishingiz kerak. Fikrlar turlicha. Qaysi yo‘lni afzal ko‘rasiz?",
         PersonalityDimension.TF,
         [
-            "Ikkalasiga bir xil mezon qo‘llashga",
-            "Asosan umumiy mezonga, zarur joyda shaxsiy sharoitga",
-            "Asosan shaxsiy sharoitga, umumiy mezonni ham hisobga olishga",
-            "Har birining shaxsiy sharoitiga mos taqsimlashga",
+            "Eng samarali variantni dalillar bilan tanlashni.",
+            "Har bir variantning foyda va kamchiliklarini taqqoslashni.",
+            "Har bir odamning fikrini hisobga olib, umumiy qarorga kelishni.",
+            "Barcha tomonlar o‘zini hisobga olingan deb his qiladigan yechim topishni.",
         ],
     ),
     (
-        "Oilangiz bilan umumiy ishning ikki yo‘lini muhokama qilyapsiz. Tanlovda nimani ustun qo‘yasiz?",
+        "Birgalikda bajariladigan ishga mas'ul odamni tanlash kerak. Siz kimni tanlaysiz?",
         PersonalityDimension.TF,
         [
-            "Qaysi yo‘lning amaliy natijasi yaxshiroq ekanini",
-            "Yaqinlarimning ehtiyojlarini ham hisobga olib, amaliy natijani",
-            "Amaliy natijani ham hisobga olib, yaqinlarimning ehtiyojlarini",
-            "Qaysi yo‘l yaqinlarimning qadriyat va ehtiyojlariga mosligini",
+            "Bu ishda tajribasi eng ko‘p odamni.",
+            "Oldin yaxshi natija ko‘rsatgan odamni.",
+            "Bu vazifani bajarishga eng qiziqqan odamni.",
+            "Bu mas'uliyat orqali rivojlanishni istayotgan odamni.",
         ],
     ),
     (
-        "Jamoaviy ish tugadi. Qaysi tomoni sizga ko‘proq qoniqish beradi?",
+        "Siz uchun muhim bo‘lgan masalada yaqin insoningiz bilan fikringiz to‘g‘ri kelmadi. Qarorga kelishda nimani afzal ko‘rasiz?",
         PersonalityDimension.TF,
         [
-            "Vazifa belgilangan mezon bo‘yicha yaxshi bajarilgani",
-            "Odamlarning mamnunligi ham, lekin ko‘proq ishning aniq natijasi",
-            "Ishning natijasi ham, lekin ko‘proq odamlarning o‘zini qadrlangan his qilishi",
-            "Qatnashgan odamlarning o‘zini eshitilgan va qadrlangan his qilishi",
+            "Har ikkala fikrni dalillar bilan solishtirishni.",
+            "Qaysi qaror amalda yaxshiroq natija berishini aniqlashni.",
+            "Ikkalamizning fikrimizni hisobga oladigan yechim topishni.",
+            "Har ikkalamiz uchun muhim bo‘lgan qadriyatlarni tushunib olishni.",
+        ],
+    ),
+    # J / P — rejalilik va moslashuvchanlik
+    (
+        "Ertaga bir nechta muhim ishingiz bor. Odatda qanday tayyorgarlik ko‘rasiz?",
+        PersonalityDimension.JP,
+        [
+            "Ishlarning vaqtini va tartibini oldindan belgilayman.",
+            "Eng muhim ishlarni ro‘yxatga yozaman.",
+            "Asosiy vazifalarni belgilab, qolganini vaziyatga qarab qilaman.",
+            "Ertangi vaziyatga qarab ishlarni tanlayman.",
         ],
     ),
     (
-        "Yangi ish yoki shaxsiy mashg‘ulot boshlayapsiz. Qaysi yondashuv sizga qulayroq?",
+        "Dam olish kuniga oldindan reja tuzgansiz, lekin u kutilmaganda bekor bo‘ldi. Odatda nima qilasiz?",
         PersonalityDimension.JP,
         [
-            "Avval bosqichlarni belgilab, keyin ishga kirishish",
-            "Asosiy bosqichlarni belgilab, ayrimlarini jarayonda tanlash",
-            "Bir-ikki qadamni bilib, ko‘pini jarayonda tanlash",
-            "Ishga kirishib, keyingi qadamlarni jarayonda belgilash",
+            "Darhol yangi reja tuzaman.",
+            "Bo‘shagan vaqtni boshqa rejalashtirilgan ishga ajrataman.",
+            "Vaziyatga qarab boshqa mashg‘ulot tanlayman.",
+            "Bo‘sh vaqt paydo bo‘lganidan foydalanib, o‘sha payt nimani xohlasam, shuni qilaman.",
         ],
     ),
     (
-        "Dam olish kungi uchrashuv vaqti o‘zgardi. Keyingi ishlaringizni o‘zingiz tanlay olasiz. Nima qulayroq?",
+        "O‘zingiz uchun qimmatbaho buyum sotib olmoqchisiz. Odatda qanday tanlaysiz?",
         PersonalityDimension.JP,
         [
-            "Darhol yangi tartibni aniq belgilab olish",
-            "Asosiy tartibni belgilab, ozgina erkin joy qoldirish",
-            "Faqat zarurini belgilab, ko‘pini ochiq qoldirish",
-            "Qolgan vaqtni vaziyatga qarab o‘tkazish",
+            "Oldindan talablarimni aniqlab, ularga mosini tanlayman.",
+            "Bir nechta variantni solishtirib, qaror qilaman.",
+            "Yaxshi yangi variant chiqsa, tanlovimni o‘zgartiraman.",
+            "Yangi imkoniyatlarni ko‘rib chiqishni davom ettiraman, tanlovni shoshirmayman.",
         ],
     ),
     (
-        "Ikki mos variant bor, tanlash uchun ma’lumot yetarli. Sizga qaysi holat qulayroq?",
+        "Bir haftadan keyin muhim topshiriqni tugatishingiz kerak. Qanday ishlash sizga qulay?",
         PersonalityDimension.JP,
         [
-            "Tanlovni yakunlab, bitta variant bilan davom etish",
-            "Ko‘proq yakuniy tanlov qilishga moyilman",
-            "Ko‘proq ikkala variantni hozircha ochiq qoldirishga moyilman",
-            "Tanlash zarur bo‘lguncha ikkala variantni ochiq saqlash",
+            "Birinchi kundanoq aniq jadval tuzib ishlash.",
+            "Vazifani qismlarga bo‘lib, bosqichma-bosqich bajarish.",
+            "Asosiy yo‘nalishni belgilab, ish tartibini vaziyatga moslashtirish.",
+            "Qaysi qismidan boshlash va qachon shug‘ullanishni jarayonda hal qilish.",
         ],
     ),
     (
-        "Bir haftada bajariladigan ish bor. Uni vaqtida tugatish uchun qaysi usul sizga qulay?",
+        "Do‘stlaringiz bilan boshqa shaharga sayohat qilmoqchisiz. Qanday sayohat sizga ko‘proq yoqadi?",
         PersonalityDimension.JP,
         [
-            "Qaysi kuni qaysi qismini bajarishimni oldindan belgilash",
-            "Asosiy ish vaqtlarini belgilab, qolganini moslashtirish",
-            "Ayrim ish vaqtlarini belgilab, ko‘pini vaziyatga qarab tanlash",
-            "Muddatni hisobga olib, ish vaqtlarini jarayon davomida tanlash",
+            "Qayerlarga borishimizni oldindan rejalashtirilgan sayohat.",
+            "Asosiy joylar belgilangan, qolgan vaqt erkin bo‘lgan sayohat.",
+            "Borganimizdan keyin qiziqarli joylarni tanlab boradigan sayohat.",
+            "Oldindan aniq yo‘nalish belgilamasdan, yangi imkoniyatlarga qarab harakatlanadigan sayohat.",
         ],
     ),
     (
-        "Bir nechta kichik shaxsiy ishlaringiz bor, tartibini o‘zingiz tanlaysiz. Qanday ishlash sizga qulayroq?",
+        "Bo‘sh vaqtingizda o‘zingiz yoqtirgan bir nechta mashg‘ulot bilan shug‘ullanmoqchisiz. Qanday harakat qilasiz?",
         PersonalityDimension.JP,
         [
-            "Har birini tugatib, keyingisiga o‘tish",
-            "Ko‘proq bittadan tugatish, ba’zan ishlarni almashtirish",
-            "Ko‘proq ishlarni navbatlab bajarish, ba’zan bittasini tugatish",
-            "Ishlar orasida almashib, ularni parallel olib borish",
-        ],
-    ),
-    (
-        "Bo‘sh kecha uchun rejangiz bor. Boshqa qiziq mashg‘ulot chiqdi. Hech kim oldida majburiyatingiz yo‘q. Qaysi birini tanlaysiz?",
-        PersonalityDimension.JP,
-        [
-            "Odatda avvalgi rejam bilan davom etaman",
-            "Ko‘proq avvalgi rejani tanlayman, ba’zan yangi mashg‘ulotni",
-            "Ko‘proq yangi mashg‘ulotni tanlayman, ba’zan avvalgi rejani",
-            "Odatda yangi mashg‘ulotga qarab rejamni o‘zgartiraman",
+            "Bittasini tanlab, tugatgach keyingisiga o‘taman.",
+            "Avval muhimrog‘ini bajarib, keyin boshqasiga o‘taman.",
+            "Qiziqishimga qarab mashg‘ulotlarni almashtirib turaman.",
+            "Bir nechta mashg‘ulotni boshlab, qaysi biri ko‘proq qiziqtirsa, o‘shani davom ettiraman.",
         ],
     ),
 ]

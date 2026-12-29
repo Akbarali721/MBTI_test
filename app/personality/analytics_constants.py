@@ -2,25 +2,38 @@
 
 from __future__ import annotations
 
+# Eski qiymatlar (strengths, self_understanding) saqlangan sessiyalar uchun qoladi.
 INTENT_VALUES: frozenset[str] = frozenset(
-    {"strengths", "career", "self_understanding", "curiosity"}
+    {"strengths", "career", "self_understanding", "curiosity", "family", "money", "stress"}
 )
 
-FEEDBACK_RATING_VALUES: frozenset[str] = frozenset(
-    {"very_accurate", "partly_accurate", "not_accurate"}
+# Test boshida ko‘rsatiladigan variantlar: "Hozir sizni nima ko‘proq o‘ylantiryapti?"
+INTENT_OPTIONS: tuple[tuple[str, str], ...] = (
+    ("career", "intent.option.career"),
+    ("family", "intent.option.family"),
+    ("money", "intent.option.money"),
+    ("stress", "intent.option.stress"),
+    ("curiosity", "intent.option.curiosity"),
 )
+
+FEEDBACK_RATING_VALUES: frozenset[str] = frozenset({"very_accurate", "partly_accurate", "not_accurate"})
 
 FEEDBACK_INTEREST_VALUES: frozenset[str] = frozenset(
     {"career", "strengths", "relationships", "stress", "confidence"}
 )
 
 DEFAULT_SOURCE = "direct"
+# PyCharm / localhost DEV_MODE: analitikada telegram-webapp bilan aralashmasin.
+DEV_BROWSER_SOURCE = "dev-browser"
 
 INTENT_ADMIN_LABELS: dict[str, str] = {
     "strengths": "Kuchli tomonlar",
     "career": "Kasb/yo‘nalish",
     "self_understanding": "O‘zini tushunish",
     "curiosity": "Shunchaki qiziqish",
+    "family": "Oila va yaqinlar",
+    "money": "Pul",
+    "stress": "Charchoq va stress",
 }
 
 FEEDBACK_RATING_ADMIN_LABELS: dict[str, str] = {

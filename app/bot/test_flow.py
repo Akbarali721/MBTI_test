@@ -63,6 +63,7 @@ class _FinishedView:
     short_description: str
     result_url: str
     share_url: str
+    share_code: str = ""
     # Referal o'chirilgan bo'lsa None — tugma ham, matn ham ko'rsatilmaydi.
     referral_url: str | None = None
     referral_required: int = 0
@@ -124,6 +125,14 @@ def result_keyboard(view: _FinishedView) -> InlineKeyboardMarkup:
         [InlineKeyboardButton(text="📊 To‘liq natijani ochish", url=view.result_url)],
         [InlineKeyboardButton(text="🔗 Ulashish", url=view.share_url)],
     ]
+    if view.share_code:
+        rows.append(
+            [
+                InlineKeyboardButton(
+                    text="☀️ Har kuni 3 ta hayotiy vaziyat", callback_data=f"dv:join:{view.share_code}"
+                )
+            ]
+        )
     if view.referral_url:
         rows.append([InlineKeyboardButton(text="🎁 Do‘st taklif qilish", url=view.referral_url)])
     return InlineKeyboardMarkup(inline_keyboard=rows)
@@ -196,6 +205,7 @@ def _finished_view(db: Session, service: PersonalityService, token: str) -> _Fin
         short_description=content.short_description,
         result_url=signed_result_url_for_token(token),
         share_url=f"{base}{share_path(share_code)}",
+        share_code=share_code,
         referral_url=referral_service.referral_url(share_code) if enabled else None,
         referral_required=settings.referral_required_completions,
         referral_days=settings.referral_reward_days,

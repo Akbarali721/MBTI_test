@@ -4,16 +4,16 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from collections.abc import Awaitable, Callable
+from collections.abc import Callable
 from typing import TypeVar
 
-from aiogram import F, Router
+from aiogram import Router
 from aiogram.filters import CommandObject, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 from sqlalchemy.orm import Session
 
-from app.config import settings
+from app.bot import daily_flow
 from app.database import SessionLocal
 from app.services.premium_payment_service import (
     PremiumPaymentService,
@@ -74,6 +74,14 @@ async def _handle_start(message: Message, command: CommandObject | None, state: 
         await _handle_premium_deeplink(message, profile, premium_token, state)
         return
 
+    if args.startswith(daily_flow.DEEPLINK_PREFIX):
+        # Natija sahifasidagi "Telegramda boshlash" tugmasi: kunlik vaziyatlarga obuna.
+        await _run_db_commit(lambda db: upsert_from_bot_start(db, profile))
+        await daily_flow.send_join(
+            message, profile.telegram_id, args.removeprefix(daily_flow.DEEPLINK_PREFIX) or None
+        )
+        return
+
     def _work(db: Session) -> None:
         tg_user = upsert_from_bot_start(db, profile)
         if referrer_tid is not None:
@@ -89,7 +97,7 @@ async def _handle_premium_deeplink(
     token: str,
     state: FSMContext,
 ) -> None:
-    from app.bot.handlers import _PaymentView, _payment_instructions, _reply_for_session_view
+    from app.bot.handlers import _PaymentView, _reply_for_session_view
 
     def _work(db: Session) -> _PaymentView:
         outcome = PremiumPaymentService(db).start_premium_from_deeplink(
@@ -102,6 +110,7 @@ async def _handle_premium_deeplink(
         return _PaymentView(
             code=outcome.code,
             payment_id=outcome.payment.id if outcome.payment else None,
+            amount=outcome.payment.amount if outcome.payment else None,
             session_token=outcome.session.token if outcome.session else None,
             result_type=outcome.session.result_type if outcome.session else None,
         )

@@ -147,12 +147,13 @@ def complete_session(
     option_index: int = 0,
     option_picker=None,
     open_result: bool = True,
+    intent: str = "curiosity",
 ) -> str:
     """Testni oxirigacha yakunlaydi va tokenni qaytaradi.
 
     option_index — har savolda tanlanadigan variant tartibi (0 chap qutb, -1 oʻng qutb).
     """
-    token = start_session(client, gender)
+    token = start_session(client, gender, intent=intent)
     question_index = 0
     while True:
         location = answer_question(

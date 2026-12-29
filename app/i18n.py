@@ -32,10 +32,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         # Umumiy
         "site.name": "Xarakter testi",
         "site.title_default": "Xarakter testi",
-        "site.description": (
-            "Xarakteringizning kuchli tomonlarini, motivatsiyangiz nega pasayishini va "
-            "sizga mos ishlash hamda muloqot usulini 4 daqiqada aniqlang."
-        ),
+        "site.description": "Kundalik vaziyatlarga javob bering va xarakteringiz, kuchli tomonlaringiz hamda sizga mos kasblar haqida bilib oling.",
         "common.no_wrong_answer": "To‘g‘ri yoki noto‘g‘ri javob yo‘q.",
         "common.back_home": "Bosh sahifaga qaytish",
         "common.logo_alt": "Xarakterni anglash logosi",
@@ -45,33 +42,62 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "landing.title": "Xarakter va hayot uslubi testi",
         "landing.eyebrow": "XARAKTER VA HAYOT USLUBI TESTI",
         "landing.headline": "Siz aslida qanday odamsiz?",
-        "landing.lead": "Xarakteringizni bilish — o‘zingizni boshqarishni osonlashtiradi.",
-        "landing.copy": (
-            "24 ta savol orqali kuchli va zaif tomonlaringizni, qaror qabul qilish va "
-            "muloqot uslubingizni yaxshiroq tushuning."
+        "landing.lead": (
+            "O‘zingizni yaxshiroq tushuning va kuchli tomonlaringizdan foydalanishni o‘rganing."
         ),
+        "landing.copy": "Kundalik hayotdan olingan vaziyatlarga o‘zingizdan kelib chiqib javob bering va o‘zingiz haqingizda ko‘p narsani bilib oling.",
         "landing.meta_aria": "Test haqida",
-        "landing.meta_questions": "24 ta savol",
-        "landing.meta_minutes": "4–5 daqiqa",
-        "landing.meta_personal": "Shaxsiy natija",
-        "landing.cta": "O‘zim haqimda bilish",
+        "landing.meta_questions": "Hayotiy vaziyatlar",
+        "landing.meta_questions_desc": "Har kuni duch keladigan holatlar",
+        "landing.meta_minutes": "IQ test emas",
+        "landing.meta_minutes_desc": "To‘g‘ri yoki noto‘g‘ri javob yo‘q",
+        "landing.meta_personal": "Xarakter tahlili",
+        "landing.meta_personal_desc": "Shaxsiy tavsif va tavsiyalar",
+        "landing.cta": "Testni bepul boshlash",
+        "landing.free_note": "Boshlang‘ich natija bepul.",
+        "landing.benefits_title": "Testdan nima olasiz?",
+        "landing.benefit_1_title": "O‘zingizni yaxshiroq tushuning",
+        "landing.benefit_1_text": (
+            "Muloqot va qaror qabul qilishdagi odatiy afzalliklaringizni bilib oling."
+        ),
+        "landing.benefit_2_title": "Kuchli tomonlaringizni o‘rganing",
+        "landing.benefit_2_text": "Javoblaringiz asosida shaxsiy xususiyatlaringiz haqida tavsif oling.",
+        "landing.benefit_3_title": "Amaliy tavsiyalar",
+        "landing.benefit_3_text": (
+            "Kundalik hayotingizda sinab ko‘rishingiz mumkin bo‘lgan kichik qadamlarni oling."
+        ),
+        "landing.method_title": "Test qanday ishlaydi?",
+        "landing.method_text": (
+            "Xarakterim testi MBTI uslubidagi to‘rtta shaxsiyat yo‘nalishidan ilhomlangan. "
+            "Natijalar javoblaringizga asoslangan tavsiyalar bo‘lib, klinik yoki professional "
+            "psixologik tashxis hisoblanmaydi."
+        ),
         "landing.hero_alt": "Xarakterni anglash testi",
         # Ko‘rsatma
-        "instructions.title": "Testdan oldin",
-        "instructions.text": (
-            "Javoblarni hozir qanday bo‘lishni xohlayotganingizga emas, "
-            "odatda qanday harakat qilishingizga qarab belgilang."
-        ),
+        "instructions.title": "Xarakteringizni bilib oling",
+        "instructions.text": "Bu — xarakter testi. Sizga kundalik hayotdan vaziyatlar beriladi. Har biriga o‘zingizdan kelib chiqib javob bering, oxirida o‘zingiz haqingizda ko‘p narsani bilib olasiz.",
+        "instructions.point_closest": "Qanday bo‘lishni xohlashingizga emas, odatda qanday qilishingizga qarab javob bering.",
+        "instructions.point_free": "Bu IQ test yoki tashxis emas. Maqsad — o‘zingizni yaxshiroq tanish. Boshlang‘ich natija bepul.",
+        "instructions.gender_invalid": "Tanlov noto‘g‘ri. Testni qaytadan boshlang.",
         "instructions.gender_group": "Jinsni tanlang",
         "instructions.female": "Ayol",
         "instructions.male": "Erkak",
-        "instructions.start": "Testni boshlash",
+        "instructions.start": "Boshlash",
+        "instructions.learn_title": "Natijada nimani bilib olasiz?",
+        "instructions.learn_1": "Introvertmisiz yoki ekstravert",
+        "instructions.learn_2": "Kuchli tomonlaringiz",
+        "instructions.learn_3": "Qaysi odatingiz foyda, qaysi biri zarar keltiradi",
+        "instructions.learn_4": "Sizga mos kasblar",
+        "instructions.how_title": "Qanday javob berasiz?",
         # Maqsad (intent)
-        "intent.title": "Siz ko‘proq nimani bilmoqchisiz?",
+        "intent.title": "Hozir sizni ko‘proq nima o‘ylantiryapti?",
         "intent.option.strengths": "Kuchli tomonlarimni",
-        "intent.option.career": "Menga mos kasb yoki yo‘nalishni",
+        "intent.option.career": "Ish yoki kasb tanlash",
         "intent.option.self_understanding": "O‘zimni yaxshiroq tushunishni",
-        "intent.option.curiosity": "Shunchaki qiziqib ko‘ryapman",
+        "intent.option.curiosity": "Shunchaki qiziq",
+        "intent.option.family": "Oila va yaqinlar bilan munosabat",
+        "intent.option.money": "Pul masalalari",
+        "intent.option.stress": "Charchoq va stress",
         "intent.error": "Davom etish uchun bitta variantni tanlang.",
         # Natija feedback
         "feedback.rating.title": "Natija sizga qanchalik mos tushdi?",
@@ -85,6 +111,20 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "feedback.interest.stress": "Stress paytida qanday o‘zgaraman",
         "feedback.interest.confidence": "O‘zimga ishonch",
         "feedback.skip": "O‘tkazib yuborish",
+        "feedback.user.title": "Natija sizga qanchalik mos tushdi?",
+        "feedback.user.positive": "Juda mos",
+        "feedback.user.partial": "Qisman mos",
+        "feedback.user.negative": "Mos kelmadi",
+        "feedback.user.comment_title": "Natijaning qaysi joyida o‘zingizni ko‘rdingiz?",
+        "feedback.user.comment_placeholder": (
+            "Masalan: Odamlar orasida tez charchashim haqidagi qismi juda mos tushdi."
+        ),
+        "feedback.user.submit": "Fikrimni yuborish",
+        "feedback.user.success_title": "Rahmat! 💜",
+        "feedback.user.success_body": (
+            "Sizning fikringiz Xarakterim testini yanada foydaliroq qilishimizga yordam beradi."
+        ),
+        "feedback.user.error": "Yuborib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.",
         # Savol
         "question.title": "Savol {current} / {total}",
         "question.back": "Orqaga",
@@ -108,14 +148,79 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "result.eyebrow_before": "Sizning xarakter yo‘nalishingiz",
         "result.eyebrow_after": " tipiga eng yaqin.",
         "result.type_label": "Tip:",
-        "result.disclaimer": (
-            "Bu javoblaringizga asoslangan taxminiy tavsif, tibbiy yoki psixologik tashxis emas."
+        "result.disclaimer": "Bu natija faqat javoblaringizga asoslangan. U tashxis emas va xato bo‘lishi mumkin.",
+        "result.section.who": "Siz qanday odamsiz?",
+        "result.mixed_heading": "Sizda har xil tomonlar bor",
+        "result.section.example": "Hayotiy misol",
+        "result.strengths": "Kuchli tomonlaringiz",
+        "result.challenges": "Nimaga e’tibor bering?",
+        "result.daily_tips": "Nima qilib ko‘rish mumkin?",
+        "result.formed.title": "Nega shunday natija chiqdi?",
+        "result.formed.ei.title": "Odamlar bilan muloqot",
+        "result.formed.ei.e": "Siz ko‘proq odamlar bilan bo‘lishni va gaplashishni tanladingiz.",
+        "result.formed.ei.i": "Siz ko‘proq tinch joyni va yolg‘iz qolishni tanladingiz.",
+        "result.formed.ei.close_e": (
+            "Sizda ikkalasi ham bor: odamlar bilan bo‘lishni ham, yolg‘iz qolishni ham yoqtirasiz. "
+            "Odamlar bilan bo‘lish biroz ko‘proq chiqdi."
         ),
-        "result.strengths": "Kuchli tomonlar",
-        "result.challenges": "Rivojlanish yo‘nalishlari",
-        "result.growth_intro": "Agar sizda ham shunday holat bo‘lsa, quyidagi yo‘nalishlardan biri mos kelishi mumkin.",
+        "result.formed.ei.close_i": (
+            "Sizda ikkalasi ham bor: yolg‘iz qolishni ham, odamlar bilan bo‘lishni ham yoqtirasiz. "
+            "Yolg‘iz qolish biroz ko‘proq chiqdi."
+        ),
+        "result.formed.ei.tie": (
+            "Odamlar bilan bo‘lish va yolg‘iz qolish sizda teng chiqdi. Vaziyatga qarab ikkalasi ham "
+            "sizga mos."
+        ),
+        "result.formed.sn.title": "Nimaga ko‘proq e’tibor berasiz",
+        "result.formed.sn.s": "Siz ko‘proq aniq narsalarga va hozirgi holatga qaraysiz.",
+        "result.formed.sn.n": "Siz ko‘proq yangi imkoniyatlar va kelajak haqida o‘ylaysiz.",
+        "result.formed.sn.close_s": (
+            "Sizda ikkalasi ham bor: aniq narsalarga ham, yangi imkoniyatlarga ham qaraysiz. Aniq "
+            "narsalar biroz ko‘proq chiqdi."
+        ),
+        "result.formed.sn.close_n": (
+            "Sizda ikkalasi ham bor: yangi imkoniyatlarga ham, aniq narsalarga ham qaraysiz. Yangi "
+            "imkoniyatlar biroz ko‘proq chiqdi."
+        ),
+        "result.formed.sn.tie": (
+            "Aniq narsalar va yangi imkoniyatlar sizda teng chiqdi. Vaziyatga qarab ikkalasiga ham "
+            "qaraysiz."
+        ),
+        "result.formed.tf.title": "Qanday qaror qilasiz",
+        "result.formed.tf.t": "Siz qaror qilishda ko‘proq sabab va foydaga qaraysiz.",
+        "result.formed.tf.f": "Siz qaror qilishda ko‘proq odamlarning ko‘ngliga qaraysiz.",
+        "result.formed.tf.close_t": (
+            "Sizda ikkalasi ham bor: foydaga ham, odamlarning ko‘ngliga ham qaraysiz. Sabab va foyda "
+            "biroz ko‘proq chiqdi."
+        ),
+        "result.formed.tf.close_f": (
+            "Sizda ikkalasi ham bor: odamlarning ko‘ngliga ham, foydaga ham qaraysiz. Odamlarning "
+            "ko‘ngli biroz ko‘proq chiqdi."
+        ),
+        "result.formed.tf.tie": (
+            "Sabab va foyda bilan odamlarning ko‘ngli sizda teng chiqdi. Qaror qilishda ikkalasiga "
+            "ham qaraysiz."
+        ),
+        "result.formed.jp.title": "Ishni qanday qilasiz",
+        "result.formed.jp.j": "Siz ko‘proq oldindan reja tuzib ishlaysiz.",
+        "result.formed.jp.p": "Siz ko‘proq vaziyatga qarab ishlaysiz.",
+        "result.formed.jp.close_j": (
+            "Sizda ikkalasi ham bor: reja ham tuzasiz, vaziyatga ham moslashasiz. Reja tuzish biroz "
+            "ko‘proq chiqdi."
+        ),
+        "result.formed.jp.close_p": (
+            "Sizda ikkalasi ham bor: vaziyatga ham moslashasiz, reja ham tuzasiz. Vaziyatga "
+            "moslashish biroz ko‘proq chiqdi."
+        ),
+        "result.formed.jp.tie": "Reja tuzish va vaziyatga moslashish sizda teng chiqdi. Ikkalasidan ham foydalanasiz.",
+        "result.growth_intro": (
+            "Agar sizda ham shunday holat bo‘lsa, quyidagi yo‘nalishlardan biri mos kelishi mumkin."
+        ),
         "result.try_today": "Bugun sinab ko‘ring",
-        "result.try_today_note": "Bu shartli tavsiya — mos kelmasa boshqa yo‘nalishni tanlang yoki «Hozir menga mos emas» deb belgilang.",
+        "result.try_today_note": (
+            "Bu shartli tavsiya — mos kelmasa boshqa yo‘nalishni tanlang "
+            "yoki «Hozir menga mos emas» deb belgilang."
+        ),
         "result.focus_prompt": "Hozir qaysi biri sizga dolzarbroq?",
         "result.focus_not_now": "Hozir menga mos emas",
         "result.week_plan_title": "7 kunlik reja",
@@ -126,14 +231,14 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "result.lighter_variant": "Vaqt yoki kuch kam bo‘lsa",
         "result.check_question": "Tekshiruv savoli",
         # O'lchov qutblari (scoring moduli sof qoladi, nomlar shu yerda tarjima qilinadi)
-        "dimension.i": "Introvert (I)",
-        "dimension.e": "Ekstravert (E)",
-        "dimension.s": "Sensor (S)",
-        "dimension.n": "Intuitiv (N)",
-        "dimension.t": "Mantiqiy (T)",
-        "dimension.f": "Hisliy (F)",
-        "dimension.j": "Rejalovchi (J)",
-        "dimension.p": "Improvisatsiya (P)",
+        "dimension.i": "Yolg‘iz",
+        "dimension.e": "Odamlar bilan",
+        "dimension.s": "Aniq narsalar",
+        "dimension.n": "Yangi imkoniyatlar",
+        "dimension.t": "Sabab va foyda",
+        "dimension.f": "Odamlarning ko‘ngli",
+        "dimension.j": "Oldindan reja",
+        "dimension.p": "Vaziyatga qarab",
         # Ulashish
         "share.box_title": "Natijani ulashing",
         "share.box_desc": (
@@ -146,13 +251,12 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "share.page_title": "{type} — {title}",
         "share.og_title": "Mening xarakter tipim: {type} — {title}",
         "share.cta_title": "O‘zingiznikini bilib oling",
-        "share.cta_desc": "24 ta savol, taxminan 4 daqiqa. Ro‘yxatdan o‘tish shart emas.",
+        "share.cta_desc": "Kundalik vaziyatlarga javob bering. Ro‘yxatdan o‘tish shart emas.",
         "share.cta_button": "Testni boshlash",
         # Referal
         "referral.title": "Premium natijani bepul oching",
         "referral.desc": (
-            "{required} ta do‘stingiz testni oxirigacha ishlasa, "
-            "premium natijangiz bepul ochiladi."
+            "{required} ta do‘stingiz testni oxirigacha ishlasa, premium natijangiz bepul ochiladi."
         ),
         "referral.progress": "{completed} / {required}",
         "referral.remaining": "Yana {count} ta qoldi",
@@ -215,8 +319,25 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
             "Quyidagi yo‘nalishlar faqat taxmin — har bir kasb sizga mos kelishi kafolatlanmaydi."
         ),
         "result.premium.relationships": "Odamlar bilan munosabat",
-        "result.premium.actions": "7 kunlik amaliy tavsiya",
-        "result.locked_note": "Premium tahlil — ochish uchun to‘lov tasdiqlanishi kerak.",
+        "result.premium.actions": "Amaliy tavsiyalar",
+        "result.premium.brief.teaser": "Xarakteringiz kundalik hayotda qanday ko‘rinadi.",
+        "result.premium.strengths.teaser": "Kuchli tomonlaringiz va ularni qayerda ishlatish.",
+        "result.premium.drains.teaser": "Sizni nima charchatadi va bunda nima qilish kerak.",
+        "result.premium.work.teaser": "Qanday ish sharoiti sizga qulay.",
+        "result.premium.relationships.teaser": "Do‘stlar va yaqinlar bilan qanday til topishish.",
+        "result.premium.actions.teaser": "Har kuni qilsa bo‘ladigan kichik ishlar.",
+        "result.premium.soft_type_note": "Bu qism taxminiy, chunki javoblaringiz aralash chiqdi.",
+        "result.premium.type_extra": "Sizga eng yaqin turdagi odamlar haqida:",
+        "result.premium.soft_actions_note": "Javoblaringiz aralash chiqqani uchun tavsiyalar qisqa. O‘zingizga mosini tanlang.",
+        "result.premium.no_clear_strength": (
+            "Hech bir tomoningiz boshqasidan ajralib chiqmadi. Siz vaziyatga qarab har xil yo‘l "
+            "tutasiz."
+        ),
+        "result.premium.no_clear_drain": "Sizni aynan nima charchatishi javoblardan aniq ko‘rinmadi.",
+        "result.locked_note": (
+            "To‘lov tasdiqlangach kuchli tomonlaringiz, sizni charchatadigan narsalar, ish va "
+            "munosabat haqida to‘liq matn hamda PDF ochiladi."
+        ),
         "result.status_pending_title": "So‘rovingiz qabul qilindi ✅",
         "result.status_pending_text": (
             "To‘lov tasdiqlangach, batafsil natijangiz tayyorlanadi.\n"
@@ -228,12 +349,15 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
             "To‘lovni amalga oshirib, chek rasmini Telegram bot orqali yuboring."
         ),
         "result.test_code_label": "Test kodi:",
-        "result.cta_title": "To‘liq xarakter profilingizni oching",
+        "result.cta_title": "To‘liq natijani oching",
         "result.cta_desc": (
-            "Kuchli va zaif tomonlaringiz, sizga mos kasblar, ish uslubingiz va "
-            "shaxsiy rivojlanish yo‘nalishlarini ko‘ring."
+            "Kuchli tomonlaringiz, sizni charchatadigan narsalar, ish va munosabat haqida to‘liq "
+            "matn, amaliy tavsiyalar va PDF. 7 kunlik reja javoblaringiz aralash chiqmagan bo‘lsa "
+            "beriladi."
         ),
-        "result.cta_note": "Tasdiqlangach natija Telegram orqali yuboriladi — sahifada kutishingiz shart emas.",
+        "result.cta_note": (
+            "To‘lov tasdiqlangach Premium shu sahifada ochiladi. Telegram orqali ham xabar yuboriladi."
+        ),
         "result.open_premium": "Premium olish",
         "result.restart": "Testni qayta ishlash",
         "result.currency": "so‘m",
@@ -430,6 +554,9 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "errors.message_403": "Bu sahifani ko‘rish uchun huquqingiz yo‘q.",
         "errors.title_404": "Sahifa topilmadi",
         "errors.message_404": "So‘ralgan sahifa mavjud emas yoki ko‘chirilgan.",
+        "errors.message_webapp_only": (
+            "So‘ralgan sahifa mavjud emas yoki ko‘chirilgan. Iltimos, ilovani Telegram bot orqali oching."
+        ),
         "errors.title_429": "Juda ko‘p urinish",
         "errors.message_429": "Juda ko‘p urinish bo‘ldi. Bir daqiqadan so‘ng qayta urinib ko‘ring.",
         "errors.title_500": "Serverda xatolik",
@@ -463,10 +590,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         # Общее
         "site.name": "Тест характера",
         "site.title_default": "Тест характера",
-        "site.description": (
-            "За 4 минуты узнайте сильные стороны своего характера, причины падения "
-            "мотивации и подходящий вам стиль работы и общения."
-        ),
+        "site.description": "Ответьте на жизненные ситуации и узнайте о своём характере, сильных сторонах и подходящих профессиях.",
         "common.no_wrong_answer": "Правильных и неправильных ответов нет.",
         "common.back_home": "Вернуться на главную",
         "common.logo_alt": "Логотип теста характера",
@@ -474,33 +598,57 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         # Лендинг
         "landing.title": "Тест характера и стиля жизни",
         "landing.eyebrow": "ТЕСТ ХАРАКТЕРА И СТИЛЯ ЖИЗНИ",
-        "landing.headline": "Вы не ленивы",
-        "landing.lead": "Возможно, вы просто действуете способом, который вам не подходит.",
-        "landing.copy": (
-            "Определите сильные стороны своего характера, причины падения мотивации "
-            "и подходящий вам стиль работы и общения."
-        ),
+        "landing.headline": "Какой вы человек на самом деле?",
+        "landing.lead": "Поймите себя лучше и научитесь опираться на свои сильные стороны.",
+        "landing.copy": "Отвечайте на ситуации из повседневной жизни так, как поступаете обычно, и узнайте о себе много нового.",
         "landing.meta_aria": "О тесте",
-        "landing.meta_questions": "24 вопроса",
-        "landing.meta_minutes": "4 минуты",
-        "landing.meta_personal": "Личный результат",
-        "landing.cta": "Узнать свой характер",
+        "landing.meta_questions": "Жизненные ситуации",
+        "landing.meta_questions_desc": "То, с чем вы сталкиваетесь каждый день",
+        "landing.meta_minutes": "Не IQ-тест",
+        "landing.meta_minutes_desc": "Правильных и неправильных ответов нет",
+        "landing.meta_personal": "Разбор характера",
+        "landing.meta_personal_desc": "Личное описание и рекомендации",
+        "landing.cta": "Начать тест бесплатно",
+        "landing.free_note": "Начальный результат бесплатно.",
+        "landing.benefits_title": "Что вы получите от теста?",
+        "landing.benefit_1_title": "Лучше понять себя",
+        "landing.benefit_1_text": "Узнайте, как вы обычно общаетесь и принимаете решения.",
+        "landing.benefit_2_title": "Узнать свои сильные стороны",
+        "landing.benefit_2_text": "Получите описание личных особенностей на основе ваших ответов.",
+        "landing.benefit_3_title": "Практические рекомендации",
+        "landing.benefit_3_text": "Небольшие шаги, которые можно попробовать в повседневной жизни.",
+        "landing.method_title": "Как работает тест?",
+        "landing.method_text": (
+            "Тест Xarakterim вдохновлён четырьмя направлениями личности в стиле MBTI. "
+            "Результаты — это рекомендации на основе ваших ответов, а не клинический "
+            "или профессиональный психологический диагноз."
+        ),
         "landing.hero_alt": "Тест на понимание характера",
         # Инструкция
-        "instructions.title": "Перед тестом",
-        "instructions.text": (
-            "Отвечайте не так, как вам хотелось бы поступать, а так, как вы обычно поступаете на самом деле."
-        ),
+        "instructions.title": "Узнайте свой характер",
+        "instructions.text": "Это тест характера. Вам будут предложены ситуации из повседневной жизни. Отвечайте, исходя из себя, и в конце вы узнаете о себе много нового.",
+        "instructions.point_closest": "Отвечайте не так, каким хотели бы быть, а так, как обычно поступаете.",
+        "instructions.point_free": "Это не IQ-тест и не диагноз. Цель — лучше узнать себя. Начальный результат бесплатный.",
+        "instructions.gender_invalid": "Некорректное значение. Начните тест ещё раз.",
         "instructions.gender_group": "Выберите пол",
         "instructions.female": "Женщина",
         "instructions.male": "Мужчина",
-        "instructions.start": "Начать тест",
+        "instructions.start": "Начать",
+        "instructions.learn_title": "Что вы узнаете?",
+        "instructions.learn_1": "Интроверт вы или экстраверт",
+        "instructions.learn_2": "Свои сильные стороны",
+        "instructions.learn_3": "Какие привычки вам помогают, а какие мешают",
+        "instructions.learn_4": "Подходящие вам профессии",
+        "instructions.how_title": "Как отвечать?",
         # Цель (intent)
-        "intent.title": "Что вы хотите узнать?",
+        "intent.title": "Что вас сейчас больше всего волнует?",
         "intent.option.strengths": "Свои сильные стороны",
-        "intent.option.career": "Подходящую профессию или направление",
+        "intent.option.career": "Работа или выбор профессии",
         "intent.option.self_understanding": "Лучше понять себя",
-        "intent.option.curiosity": "Просто из любопытства",
+        "intent.option.curiosity": "Просто интересно",
+        "intent.option.family": "Отношения в семье и с близкими",
+        "intent.option.money": "Деньги",
+        "intent.option.stress": "Усталость и стресс",
         "intent.error": "Выберите один вариант, чтобы продолжить.",
         # Обратная связь
         "feedback.rating.title": "Насколько результат вам подошёл?",
@@ -514,6 +662,18 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "feedback.interest.stress": "Как я меняюсь в стрессе",
         "feedback.interest.confidence": "Уверенность в себе",
         "feedback.skip": "Пропустить",
+        "feedback.user.title": "Насколько результат вам подошёл?",
+        "feedback.user.positive": "Очень подошёл",
+        "feedback.user.partial": "Частично подошёл",
+        "feedback.user.negative": "Не подошёл",
+        "feedback.user.comment_title": "В какой части результата вы узнали себя?",
+        "feedback.user.comment_placeholder": (
+            "Например: про то, что быстро устаю среди людей, — очень похоже на меня."
+        ),
+        "feedback.user.submit": "Отправить отзыв",
+        "feedback.user.success_title": "Спасибо! 💜",
+        "feedback.user.success_body": ("Ваш отзыв помогает сделать тест Xarakterim полезнее."),
+        "feedback.user.error": "Не удалось отправить. Попробуйте чуть позже.",
         # Вопрос
         "question.title": "Вопрос {current} / {total}",
         "question.back": "Назад",
@@ -539,8 +699,74 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
             "Результат показывает наиболее близкое вам направление характера. "
             "Это не медицинский и не психологический диагноз."
         ),
-        "result.strengths": "Сильные стороны",
-        "result.challenges": "Сложные стороны",
+        "result.section.who": "Что видно по вашим ответам",
+        "result.mixed_heading": "Ваши ответы получились смешанными",
+        "result.section.example": "Жизненный пример",
+        "result.strengths": "Что может вам помочь",
+        "result.challenges": "На что можно обратить внимание?",
+        "result.daily_tips": "Практические шаги",
+        "result.try_today": "Попробуйте сегодня",
+        "result.formed.title": "Как сложился ваш результат?",
+        "result.formed.ei.title": "Ваш стиль общения",
+        "result.formed.ei.e": "В ответах чаще проявлялось общение с людьми и готовность начать разговор.",
+        "result.formed.ei.i": "В ответах чаще проявлялись более тихая обстановка и меньший круг людей.",
+        "result.formed.ei.close_e": (
+            "Общение с людьми проявилось чуть чаще, но и более спокойный формат оказался рядом. "
+            "Разница небольшая, поэтому это не твёрдый вывод."
+        ),
+        "result.formed.ei.close_i": (
+            "Более спокойный формат проявился чуть чаще, но и общение с людьми оказалось рядом. "
+            "Разница небольшая, поэтому это не твёрдый вывод."
+        ),
+        "result.formed.ei.tie": (
+            "Общение с людьми и более спокойный формат проявились одинаково. "
+            "Стиль общения нельзя отнести к одной стороне."
+        ),
+        "result.formed.sn.title": "Как вы воспринимаете информацию",
+        "result.formed.sn.s": "В ответах чаще проявлялся взгляд на конкретные факты и текущую ситуацию.",
+        "result.formed.sn.n": "В ответах чаще проявлялись возможности и мысли о следующем шаге.",
+        "result.formed.sn.close_s": (
+            "Взгляд на факты проявился чуть чаще, но и мысли о возможностях оказались рядом. "
+            "Разница небольшая, поэтому это не твёрдый вывод."
+        ),
+        "result.formed.sn.close_n": (
+            "Мысли о возможностях проявились чуть чаще, но и взгляд на факты оказался рядом. "
+            "Разница небольшая, поэтому это не твёрдый вывод."
+        ),
+        "result.formed.sn.tie": (
+            "Взгляд на факты и мысли о возможностях проявились одинаково. "
+            "Этот стиль нельзя отнести к одной стороне."
+        ),
+        "result.formed.tf.title": "Как вы принимаете решения",
+        "result.formed.tf.t": "В ответах чаще проявлялся взгляд на причину и результат.",
+        "result.formed.tf.f": "В ответах чаще проявлялись состояние человека и отношения.",
+        "result.formed.tf.close_t": (
+            "Взгляд на причину и результат проявился чуть чаще, но и внимание к человеку оказалось рядом. "
+            "Разница небольшая, поэтому это не твёрдый вывод."
+        ),
+        "result.formed.tf.close_f": (
+            "Внимание к человеку проявилось чуть чаще, но и взгляд на причину и результат оказался рядом. "
+            "Разница небольшая, поэтому это не твёрдый вывод."
+        ),
+        "result.formed.tf.tie": (
+            "Взгляд на причину и внимание к человеку проявились одинаково. "
+            "Стиль решений нельзя отнести к одной стороне."
+        ),
+        "result.formed.jp.title": "Ваш стиль планирования",
+        "result.formed.jp.j": "В ответах чаще проявлялось планирование заранее.",
+        "result.formed.jp.p": "В ответах чаще проявлялась готовность подстраиваться под ситуацию.",
+        "result.formed.jp.close_j": (
+            "Планирование заранее проявилось чуть чаще, но и гибкость оказалась рядом. "
+            "Разница небольшая, поэтому это не твёрдый вывод."
+        ),
+        "result.formed.jp.close_p": (
+            "Гибкость проявилась чуть чаще, но и планирование заранее оказалось рядом. "
+            "Разница небольшая, поэтому это не твёрдый вывод."
+        ),
+        "result.formed.jp.tie": (
+            "Планирование заранее и гибкость проявились одинаково. "
+            "Стиль планирования нельзя отнести к одной стороне."
+        ),
         # Полюса шкал
         "dimension.i": "Интроверт (I)",
         "dimension.e": "Экстраверт (E)",
@@ -562,7 +788,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "share.page_title": "{type} — {title}",
         "share.og_title": "Мой тип характера: {type} — {title}",
         "share.cta_title": "Узнайте свой",
-        "share.cta_desc": "24 вопроса, около 4 минут. Регистрация не нужна.",
+        "share.cta_desc": "Ответьте на жизненные ситуации. Регистрация не нужна.",
         "share.cta_button": "Начать тест",
         # Реферальная программа
         "referral.title": "Откройте премиум бесплатно 🎁",
@@ -629,7 +855,36 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         ),
         "result.premium.relationships": "Отношения с людьми",
         "result.premium.actions": "Практичный план на 7 дней",
-        "result.locked_note": "Премиум-анализ — откроется после подтверждения оплаты.",
+        "result.premium.brief.teaser": (
+            "Как это может проявляться в обычных днях — по баллам ответов и типу."
+        ),
+        "result.premium.strengths.teaser": (
+            "Сильные стороны по явным перевесам в баллах и где на них опереться."
+        ),
+        "result.premium.drains.teaser": "Ситуации, которые могут утомлять, и по одному шагу.",
+        "result.premium.work.teaser": (
+            "Какая среда может быть удобнее (предположение; профессии не гарантируются)."
+        ),
+        "result.premium.relationships.teaser": "Что можно сделать в дружбе и близости.",
+        "result.premium.actions.teaser": "Шаг на сегодня и практичные задачи до 7 дней.",
+        "result.premium.soft_type_note": (
+            "В некоторых направлениях баллы близки или равны. Это не твёрдый вывод — "
+            "нельзя жёстко привязать к одному типу."
+        ),
+        "result.premium.type_extra": "Дополнительный текст по типу (общее предположение):",
+        "result.premium.soft_actions_note": (
+            "Где баллы близки, план мягче: сначала короткое наблюдение, затем упражнение по типу."
+        ),
+        "result.premium.no_clear_strength": (
+            "Явного перевеса нет, поэтому одну привычку сейчас нельзя назвать сильной стороной."
+        ),
+        "result.premium.no_clear_drain": (
+            "Явного перевеса нет, поэтому усталость сейчас нельзя привязать к одной привычке."
+        ),
+        "result.locked_note": (
+            "Премиум: сильные/слабые стороны по баллам, более глубокий разбор по типу, "
+            "план на 7 дней и PDF — откроется после подтверждения оплаты."
+        ),
         "result.status_pending_title": "Оплата проверяется",
         "result.status_pending_text": (
             "Ваш чек отправлен администратору. После подтверждения откроется премиум-результат."
@@ -638,12 +893,15 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "result.status_awaiting_text": ("Оплатите и отправьте фото чека через Telegram-бот."),
         "result.test_code_label": "Код теста:",
         "result.refresh_status": "Обновить статус",
-        "result.cta_title": "Откройте полный профиль характера",
+        "result.cta_title": "Откройте практичный премиум-разбор",
         "result.cta_desc": (
-            "Посмотрите свои сильные и слабые стороны, подходящие профессии, "
-            "стиль работы и направления личного развития."
+            "Сильные стороны и утомляющие ситуации по баллам ответов, разбор работы и "
+            "отношений по типу, план на 7 дней и PDF. ИИ-советы отдельно — только если включены."
         ),
-        "result.cta_note": "После подтверждения оплаты результат откроется на этой странице.",
+        "result.cta_note": (
+            "После подтверждения оплаты премиум откроется на этой странице. "
+            "Сообщение также придёт в Telegram."
+        ),
         "result.open_premium": "Открыть премиум-результат",
         "result.restart": "Пройти тест заново",
         "result.currency": "сум",

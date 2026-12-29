@@ -29,7 +29,11 @@ from app.personality.question_selection import ensure_session_questions
 from app.personality.share_code import generate_share_code
 from app.personality.test_progress import apply_question_reached, question_number_from_index
 from app.personality.variants import choose_variant, normalize_variant
-from app.services.personality_scoring import STRONG_OPTION_WEIGHT, calculate_personality_result
+from app.services.personality_scoring import (
+    STRONG_OPTION_WEIGHT,
+    anchor_tie_letters,
+    calculate_personality_result,
+)
 
 SCORE_KEYS = ("e", "i", "s", "n", "t", "f", "j", "p")
 
@@ -138,7 +142,9 @@ class PersonalityRepository:
         )
         return int(self.db.scalar(stmt) or 0)
 
-    def _apply_answer_analytics(self, session: PersonalityTestSession, *, question_index: int | None = None) -> None:
+    def _apply_answer_analytics(
+        self, session: PersonalityTestSession, *, question_index: int | None = None
+    ) -> None:
         now = datetime.now(timezone.utc)
         count = self.count_answers(session.id)
         session.answered_questions = count
@@ -177,6 +183,21 @@ class PersonalityRepository:
             .order_by(PersonalityTestSession.completed_at.asc(), PersonalityTestSession.id.asc())
         )
         return list(self.db.scalars(stmt).all())
+
+    def result_type_counts(self, result_type: str) -> tuple[int, int]:
+        """(shu tipdagi yakunlangan natijalar, jami yakunlangan natijalar)."""
+        completed = PersonalityTestSession.status == PersonalitySessionStatus.COMPLETED
+        has_type = PersonalityTestSession.result_type.is_not(None)
+        total = self.db.scalar(select(func.count(PersonalityTestSession.id)).where(completed, has_type)) or 0
+        same = (
+            self.db.scalar(
+                select(func.count(PersonalityTestSession.id)).where(
+                    completed, PersonalityTestSession.result_type == result_type
+                )
+            )
+            or 0
+        )
+        return int(same), int(total)
 
     def list_sessions(self, limit: int = 200) -> list[PersonalityTestSession]:
         stmt = select(PersonalityTestSession).order_by(PersonalityTestSession.created_at.desc()).limit(limit)
@@ -344,6 +365,21 @@ class PersonalityRepository:
                     weak[key] += value
         return totals, strong, weak, len(options)
 
+    def tie_letters_for_session(self, session_id: int) -> dict[str, str]:
+        """Teng ball chiqqanda hal qiluvchi savolga berilgan javob."""
+        rows = self.db.execute(
+            select(PersonalityQuestion.text, PersonalityOption)
+            .join(PersonalityAnswer, PersonalityAnswer.question_id == PersonalityQuestion.id)
+            .join(PersonalityOption, PersonalityAnswer.option_id == PersonalityOption.id)
+            .where(PersonalityAnswer.session_id == session_id)
+        ).all()
+        return anchor_tie_letters(
+            [
+                (text, {key: int(getattr(option, f"{key}_score") or 0) for key in SCORE_KEYS})
+                for text, option in rows
+            ]
+        )
+
     def score_totals_for_session(self, session_id: int) -> tuple[dict[str, int], int]:
         totals, _strong, _weak, answer_count = self.score_breakdown_for_session(session_id)
         return totals, answer_count
@@ -355,6 +391,7 @@ class PersonalityRepository:
         *,
         strong: dict[str, int] | None = None,
         weak: dict[str, int] | None = None,
+        tie_letters: dict[str, str] | None = None,
     ) -> str:
         strong = strong or {key: 0 for key in SCORE_KEYS}
         weak = weak or {key: 0 for key in SCORE_KEYS}
@@ -377,6 +414,7 @@ class PersonalityRepository:
             weak_j=weak["j"],
             weak_p=weak["p"],
             tie_salt=session.token,
+            tie_letters=tie_letters,
         )
         for key in SCORE_KEYS:
             setattr(session, f"{key}_score", totals[key])
@@ -391,7 +429,8 @@ class PersonalityRepository:
         if not self.all_selected_questions_answered(session):
             raise ValueError("Cannot complete session until all selected questions are answered")
         totals, strong, weak, answer_count = self.score_breakdown_for_session(session.id)
-        self.apply_scores(session, totals, strong=strong, weak=weak)
+        tie_letters = self.tie_letters_for_session(session.id)
+        self.apply_scores(session, totals, strong=strong, weak=weak, tie_letters=tie_letters)
         session.status = PersonalitySessionStatus.COMPLETED
         now = datetime.now(timezone.utc)
         session.completed_at = now
@@ -418,7 +457,8 @@ class PersonalityRepository:
             if not session:
                 continue
             totals, strong, weak, _ = self.score_breakdown_for_session(session_id)
-            self.apply_scores(session, totals, strong=strong, weak=weak)
+            tie_letters = self.tie_letters_for_session(session_id)
+            self.apply_scores(session, totals, strong=strong, weak=weak, tie_letters=tie_letters)
             if session.status != PersonalitySessionStatus.COMPLETED:
                 # Tugallanmagan sessiyada natija turi ko'rsatilmaydi.
                 session.result_type = None
