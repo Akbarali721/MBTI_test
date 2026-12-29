@@ -42,3 +42,9 @@ e2e/.runtime/
 Thumbs.db
 .DS_Store
 desktop.ini
+
+# Lokal zaxiralar va qo'shimcha muhitlar (repoga kirmaydi)
+backups/
+venv2/
+# Xato terilgan git buyrug'idan qolgan fayl
+-files --others --exclude-standard

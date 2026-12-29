@@ -81,10 +81,9 @@ def test_multi_low_confidence_does_not_firmly_bind_type_strengths():
     blocks = compose_premium_blocks(
         content, copy["strengths"], copy["challenges"], language="uz", profile=profile
     )
-    assert "qat’iy xulosa emas" in (blocks[0].body or "")
-    assert len(blocks[1].bullets) == 1
-    assert "Aniq ustunlik" in blocks[1].bullets[0] or "kuchli tomon" in blocks[1].bullets[0]
-    assert "yumshoq" in " ".join(blocks[5].bullets).lower() or "yaqin" in " ".join(blocks[5].bullets)
+    assert "Bu qism taxminiy" in (blocks[0].body or "")
+    assert len(blocks[1].bullets) == 3
+    assert "aralash chiqqani uchun" in " ".join(blocks[5].bullets)
 
 
 def test_without_profile_keeps_type_static_baseline():

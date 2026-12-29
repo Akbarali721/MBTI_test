@@ -1,5 +1,6 @@
 """Preference-based free result copy follows stored scores, not the type essay."""
 
+from app.personality.result_life import LIFE
 from app.personality.result_personalization import build_result_profile
 from app.repositories.personality_repository import PersonalityRepository
 from app.seed.personality_placeholders import DIMENSION_POLES
@@ -36,7 +37,8 @@ def test_close_scores_are_not_a_firm_conclusion():
     text = " ".join(profile["summary"])
     assert profile["notes"][1]["ambiguous"] is True
     assert profile["notes"][3]["ambiguous"] is True
-    assert "qat’iy xarakter xulosasi berilmaydi" in text
+    assert "ko‘proq aniq narsalarga qaraysiz, lekin" in text
+    assert "ko‘proq reja bilan ishlaysiz, lekin" in text
     assert profile["show_type_heading"] is False
 
 
@@ -46,11 +48,21 @@ def test_complete_ties_do_not_name_a_winner_or_a_type_heading():
     )
     text = " ".join(profile["summary"])
     assert profile["show_type_heading"] is False
-    assert "qat’iy xarakter xulosasi berilmaydi" in text
-    assert profile["strengths"] == []
-    assert profile["challenges"] == []
-    assert "Tugashi:" in profile["today"]
-    assert "afzal ko‘rishingiz mumkin" not in text
+    # Teng ball ham natija beradi: har yo‘nalishga gap, kuchli tomon va maslahat bor.
+    assert len(profile["summary"]) == 4
+    assert len(profile["strengths"]) == 3
+    assert len(profile["challenges"]) == 2
+    assert profile["today"] and "ko‘proq" not in text
+
+
+def test_result_never_says_it_could_not_tell():
+    for scores in ({"e": 2, "i": 4, "s": 5, "n": 3, "t": 3, "f": 3, "j": 2, "p": 3}, dict.fromkeys("eisntfjp", 9)):
+        for language in ("uz", "ru"):
+            profile = build_result_profile(**scores, language=language)
+            assert profile["portrait"] and len(profile["summary"]) == 4
+            assert all(note["example"] for note in profile["notes"])
+            assert profile["strengths"] and profile["challenges"] and profile["tips"]
+            assert "ko‘rinmadi" not in str(profile) and "ajralib chiqmadi" not in str(profile)
 
 
 def test_same_letters_with_different_gaps_do_not_share_one_essay():
@@ -116,3 +128,60 @@ def test_clear_and_tied_pages_keep_free_access_and_the_premium_lock(client):
     assert other_heading in other_page.text
     assert other_heading != heading
     assert "mbti-premium-locked-note" in other_page.text
+
+
+def test_free_page_shows_benefit_harm_and_action_without_charts(client):
+    token = complete_session(client)
+    page = client.get(f"/personality/result/{token}").text
+    article = page[page.index("mbti-flow-title") : page.index("mbti-disclaimer")]
+    assert article.count("Foydasi") == article.count("Zarari") == article.count("Nima qilish kerak") == 4
+    assert "<rect" not in article and "%" not in article
+    for heading in ("Bu xuddi siz", "Kuchli tomonlaringiz", "Sizga mos kasblar", "vertsiz"):
+        assert heading in article
+    # Pullik bo‘limlar bepul sahifada faqat nomi bilan ko‘rinadi.
+    assert "Pul bilan munosabatingiz" in page and "Maslahat:" not in page
+
+
+def test_every_type_has_a_full_story():
+    from app.personality.type_profiles_uz import TYPE_PROFILES_UZ
+    from app.personality.type_story import build_type_story
+
+    assert len(TYPE_PROFILES_UZ) == 16
+    for code in TYPE_PROFILES_UZ:
+        story = build_type_story(code, scores={"e": 3, "i": 9}, language="uz")
+        assert story["name"] and len(story["signs"]) == 5 and len(story["careers"]) == 6
+        assert story["ei_line"].startswith("Siz introvertsiz")
+        assert all(story[key] for key in ("money", "relations", "drains", "recharge", "as_leader", "today"))
+    assert build_type_story("ISTP", scores={"e": 5, "i": 5}, language="uz")["ei_line"].startswith("Siz ambivertsiz")
+    assert build_type_story("ISTP", scores={"e": 5, "i": 5}, language="ru") is None
+
+
+def test_chosen_topic_opens_for_free_with_a_matching_action():
+    from app.personality.type_story import build_type_story
+
+    scores = {"e": 3, "i": 9, "s": 9, "n": 3, "t": 9, "f": 3, "j": 3, "p": 9}
+    money = build_type_story("ISTP", scores=scores, language="uz", intent="money")
+    assert money["focus"]["title"] == "Pul"
+    assert money["today"] == money["focus"]["action"] and "7 kunda" in money["today"]
+    assert "Pul bilan munosabatingiz" not in money["locked"]
+    career = build_type_story("ISTP", scores=scores, language="uz", intent="career")
+    assert len(career["free_careers"]) == 6 and career["more_careers"] == []
+    family = build_type_story("ISTP", scores=scores, language="uz", intent="family")
+    assert "tinglang" in family["focus"]["action"]
+    assert build_type_story("ISTP", scores=scores, language="uz", intent="curiosity")["focus"] is None
+
+
+def test_family_topic_appears_on_the_free_result_page(client):
+    from tests.helpers import complete_session
+
+    token = complete_session(client, intent="family")
+    page = client.get(f"/personality/result/{token}").text
+    assert "Siz tanlagan mavzu" in page and "Oila va yaqinlar" in page and "Bugun qiling" in page
+    assert "Maslahat:" not in page
+
+
+def test_every_reading_has_benefit_harm_and_action():
+    keys = {"e", "i", "s", "n", "t", "f", "j", "p", "ei", "sn", "tf", "jp"}
+    for language in ("uz", "ru"):
+        assert set(LIFE[language]) == keys
+        assert all(len(parts) == 3 and all(parts) for parts in LIFE[language].values())

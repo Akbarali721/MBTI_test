@@ -17,6 +17,7 @@ from aiogram.types import CallbackQuery, ErrorEvent, Message
 from sqlalchemy.orm import Session
 
 from app.authz import ACTOR_TELEGRAM, MODERATE_PAYMENTS, AdminIdentity
+from app.bot import daily_flow
 from app.bot.keyboards import premium_result_keyboard, result_keyboard, site_keyboard
 from app.bot.outbox_worker import run_worker
 from app.config import settings
@@ -44,7 +45,8 @@ _MAX_CODE_CANDIDATES = 3
 
 WELCOME_TEXT = (
     "Assalomu alaykum! Bu — MBTI xarakter testi boti.\n\n"
-    "Testni shu yerda topshirish: /test\n\n"
+    "Testni shu yerda topshirish: /test\n"
+    "Har kuni 3 ta hayotiy vaziyat: /bugun\n\n"
     "Agar saytda topshirgan bo‘lsangiz, premium to‘lovni shu chatda rasmiylashtiring:\n"
     "1. Natija sahifasini oching va ko‘rsatilgan kartaga to‘lov qiling.\n"
     "2. Shu chatga natija sahifasidagi test kodini yuboring.\n"
@@ -53,7 +55,8 @@ WELCOME_TEXT = (
 )
 
 HELP_TEXT = (
-    "/test — xarakter testini shu chatda topshirish.\n\n"
+    "/test — xarakter testini shu chatda topshirish.\n"
+    "/bugun — bugungi 3 ta hayotiy vaziyat; /stop — ularni to‘xtatish.\n\n"
     "Premium to‘lov uchun: natija sahifasidagi test kodini (kamida 8 belgi) yuboring, "
     "so‘ng chek rasmini yoki faylini tashlang."
 )
@@ -73,6 +76,8 @@ class _PaymentView:
     result_type: str | None = None
     telegram_user_id: int | None = None
     matches: int = 0
+    # To'lov so'rovidagi narx (seriya chegirmasi bilan); None — standart narx.
+    amount: int | None = None
     # Chek qaysi adminlarga navbatga qo'yilgani — 0 bo'lsa moderatsiya sozlanmagan.
     admin_targets: int = 0
 
@@ -127,10 +132,10 @@ async def _safe_telegram(action: str, coro: Awaitable[object]) -> bool:
     return False
 
 
-def _payment_instructions(result_type: str | None) -> str:
+def _payment_instructions(result_type: str | None, amount: int | None = None) -> str:
     card = settings.payment_card_number or "—"
     holder = settings.payment_card_holder or "—"
-    price = format_price_uzs(settings.premium_price)
+    price = format_price_uzs(amount or settings.premium_price)
     return (
         f"Premium MBTI tahlil — {price} so‘m\n\n"
         f"Natija: {result_type or '—'}\n\n"
@@ -148,7 +153,13 @@ async def cmd_start_deeplink(message: Message, command: CommandObject, state: FS
     if not user:
         return
 
-    token = parse_premium_session_token(command.args or "")
+    args = command.args or ""
+    if args.startswith(daily_flow.DEEPLINK_PREFIX):
+        await state.clear()
+        await daily_flow.send_join(message, user.id, args.removeprefix(daily_flow.DEEPLINK_PREFIX) or None)
+        return
+
+    token = parse_premium_session_token(args)
     if not token:
         await _safe_telegram("answer", message.answer(WELCOME_TEXT, reply_markup=site_keyboard()))
         return
@@ -163,6 +174,7 @@ async def cmd_start_deeplink(message: Message, command: CommandObject, state: FS
         return _PaymentView(
             code=outcome.code,
             payment_id=outcome.payment.id if outcome.payment else None,
+            amount=outcome.payment.amount if outcome.payment else None,
             session_token=outcome.session.token if outcome.session else None,
             result_type=outcome.session.result_type if outcome.session else None,
         )
@@ -211,6 +223,7 @@ async def on_text(message: Message, state: FSMContext) -> None:
             return _PaymentView(
                 code=outcome.code,
                 payment_id=outcome.payment.id if outcome.payment else None,
+                amount=outcome.payment.amount if outcome.payment else None,
                 session_token=outcome.session.token if outcome.session else None,
                 result_type=outcome.session.result_type if outcome.session else None,
                 matches=outcome.matches,
@@ -283,7 +296,7 @@ async def _reply_for_session_view(
     await _safe_telegram(
         "answer",
         message.answer(
-            _payment_instructions(view.result_type),
+            _payment_instructions(view.result_type, view.amount),
             reply_markup=result_keyboard(view.session_token),
         ),
     )
@@ -333,6 +346,7 @@ async def _handle_receipt(message: Message, state: FSMContext, bot: Bot, *, rece
         return _PaymentView(
             code=outcome.code,
             payment_id=payment.id if payment else None,
+            amount=payment.amount if payment else None,
             session_token=payment.session.token if payment and payment.session else None,
             admin_targets=len(admin_chat_ids(db)),
         )
@@ -446,6 +460,7 @@ async def _moderate(query: CallbackQuery, bot: Bot, *, approve: bool) -> None:
         return _PaymentView(
             code=outcome.code,
             payment_id=outcome.payment.id if outcome.payment else None,
+            amount=outcome.payment.amount if outcome.payment else None,
             session_token=outcome.session.token if outcome.session else None,
             telegram_user_id=outcome.payment.telegram_user_id if outcome.payment else None,
         )
@@ -542,6 +557,7 @@ def create_dispatcher() -> Dispatcher:
     # Test oqimi avval ro'yxatdan o'tadi: uning callback'lari va /test buyrug'i
     # umumiy matn/fallback handlerlariga tushib ketmasligi kerak.
     dp.include_router(test_flow.router)
+    dp.include_router(daily_flow.router)
     dp.include_router(router)
     dp.errors.register(on_unhandled_error)
     return dp
@@ -600,6 +616,7 @@ async def run_bot() -> None:
         raise RuntimeError("BOT_TOKEN is not configured")
     bot = Bot(token=settings.bot_token)
     worker: asyncio.Task[None] | None = None
+    scheduler: asyncio.Task[None] | None = None
     try:
         for problem in await check_bot_configuration(bot):
             logger.warning("Bot sozlamasi ogohlantirishi: %s", problem)
@@ -608,8 +625,14 @@ async def run_bot() -> None:
         # ishlaydi, uvicorn esa bir nechta ishchi bilan ishga tushishi mumkin —
         # u yerda navbat bir necha marta yuborilardi.
         worker = asyncio.create_task(run_worker(bot))
+        # Kunlik vaziyatlar: har kuni 09:00 da xabarni navbatga qo'yadi.
+        scheduler = asyncio.create_task(daily_flow.run_scheduler())
         await dp.start_polling(bot)
     finally:
+        if scheduler is not None:
+            scheduler.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await scheduler
         if worker is not None:
             # Sessiya yopilishidan OLDIN to'xtatiladi, aks holda yuborish o'rtasida
             # "Session is closed" xatosi chiqib, qator noto'g'ri belgilanardi.

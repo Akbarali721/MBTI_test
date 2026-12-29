@@ -114,19 +114,19 @@ def _use(*lines: str) -> str:
 
 PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
     "INFP": _entry(
-        title="Siz — ichki mezoniga qarab qaror qiladigan odamsiz.",
+        title="Siz — ko‘ngliga quloq solib qaror qiladigan odamsiz.",
         summary=(
-            "Sizda ishni avval o‘zingizga muhim yoki muhim emasligiga qarab tekshirish odat bo‘lishi mumkin. "
-            "Tashqaridan ko‘p gapirmasangiz ham, ichingizda javob allaqachon shakllanayotgan bo‘lishi mumkin. "
-            "Yaqin odamning holatini sezasiz, lekin o‘z noqulayligingizni keyinroq aytishingiz mumkin. "
+            "Siz qaror qilishdan oldin «bu menga muhimmi?» deb o‘ylaysiz. "
+            "Tashqaridan ko‘p gapirmasangiz ham, ichingizda javob allaqachon shakllanayotgan bo‘ladi. "
+            "Yaqin odamning holatini sezasiz, lekin o‘z noqulayligingizni keyinroq aytasiz. "
             "Shuning uchun «mayli» degan javob ba’zan sizni emas, boshqani tinchlantiradi.\n\n"
             "Masalan, do‘stlar kechqurun chiqishni reja qiladi. Siz uyda qolishni xohlaysiz, lekin «mayli» deb qo‘yasiz. "
             "Kechasi charchab qaytasiz va ertasiga topshiriqqa kuchingiz yetmaydi."
         ),
         strengths=[
-            "Tinglash. Yaqin odam gapirganda shoshilmay oxirigacha eshitishingiz mumkin.",
-            "Ma’no. Sizga muhim ishni chala tashlab yuborish qiyinroq kelishi mumkin.",
-            "Ohang. Yozma yoki ijodiy ishda o‘z ovozingizni topishingiz mumkin.",
+            "Tinglash. Yaqin odam gapirganda shoshilmay oxirigacha eshitasiz.",
+            "Sodiqlik. O‘zingizga muhim ishni chala tashlamaysiz.",
+            "Ijod. Yozishda yoki ijodda o‘z uslubingiz bor.",
         ],
         challenges=[
             "«Mayli» deb qo‘yib, keyin ichingizda qolish",
@@ -139,55 +139,55 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun bitta kichik iltimosga «hozir qiyin, keyinroq yozaman» deb javob bering.",
         motivation=(
-            "Kurs ishi faqat baho uchun bo‘lsa, qo‘lingiz sekinlashishi mumkin. "
+            "Kurs ishi faqat baho uchun bo‘lsa, qo‘lingiz sekinlashadi. "
             "Daftar chetiga «buni kim uchun qilyapman» deb bir qator yozsangiz, davom ettirish osonlashadi. "
-            "Do‘stning xabari kechqurun kelib, o‘qish vaqtingizni olsa, avval 20 daqiqa o‘qib, keyin javob yozish sizni yengilroq tutishi mumkin."
+            "Do‘stning xabari kechqurun kelib, o‘qish vaqtingizni olsa, avval 20 daqiqa o‘qib, keyin javob yozish sizni yengilroq tutadi."
         ),
         work=(
-            "Avval yolg‘iz qoralama yozib, keyin odamga ko‘rsatish sizga qulayroq kelishi mumkin. "
-            "Vazifa aniq bo‘lsa va muddat siqib turmasa, matn yaxshiroq chiqishi mumkin. "
-            "Har qadamni guruhda ovozga qo‘yish sizni to‘xtatib qo‘yishi mumkin."
+            "Avval yolg‘iz qoralama yozib, keyin odamga ko‘rsatish sizga qulay. "
+            "Vazifa aniq bo‘lsa va muddat siqib turmasa, matn yaxshiroq chiqadi. "
+            "Har qadamni guruhda ovozga qo‘yish sizni to‘xtatib qo‘yadi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "yozma ish, kichik guruh, o‘z sur’ati, odamga foydasi ko‘rinadigan topshiriq."
         ),
         friendship=(
-            "Sizga shovqinli davradan ko‘ra bitta odam bilan uzoqroq suhbat yaqinroq kelishi mumkin. "
-            "Ko‘p chaqiruvdan keyin ertasiga yozma xabar orqali ochilishingiz ham mumkin. Shu xabarni oldindan ayting."
+            "Sizga shovqinli davradan ko‘ra bitta odam bilan uzoqroq suhbat yaqinroq keladi. "
+            "Ko‘p chaqiruvdan keyin ertasiga yozma xabar orqali ochilasiz. Shu xabarni oldindan ayting."
         ),
         relationship=(
-            "Har kecha uzun hisobot shart emas. «Bugun shu narsa og‘ir bo‘ldi» degan bir jumla ham sizni ochishi mumkin. "
-            "Yolg‘iz qolishni so‘rasangiz, buni uzoqlashish deb o‘qimaslikni oldindan ayting."
+            "Har kecha uzun hisobot shart emas. «Bugun shu narsa og‘ir bo‘ldi» degan bir jumla ham sizni ochadi. "
+            "Yolg‘iz qolishni so‘rasangiz, buni uzoqlashish deb tushunmaslikni oldindan ayting."
         ),
         compatible=(
             "Kelishmovchilik chiqsa, avval nima bo‘lganini bir jumlada yozing, keyin hisni qo‘shing. "
-            "«Hozir gaplasha olmayman, ertaga 15 daqiqa bor» desangiz, jimlik adashishga aylanmasligi mumkin."
+            "«Hozir gaplasha olmayman, ertaga 15 daqiqa bor» desangiz, u sizni noto‘g‘ri tushunmaydi."
         ),
         difficult=_use(
-            "Chiqishga ichingiz yo‘q bo‘lsa ham «mayli» deb qo‘yasiz. Yechim: «bugun kela olmayman, ertaga yozaman» deb bir jumla yuboring.",
+            "Chiqqingiz kelmasa ham «mayli» deb qo‘yasiz. Yechim: «bugun kela olmayman, ertaga yozaman» deb bir jumla yuboring.",
             "Noqulay gapni bir necha kun ichingizda yurasiz. Yechim: xabarni qoralab, 10 daqiqadan keyin yuboring.",
             "Bitta tanqidni uzoq o‘ylab, ishni to‘xtatasiz. Yechim: tanqidning bitta aniq joyini belgilab, faqat shu joyni tuzating.",
         ),
         plan="1-kun: bitta iltimosga aniq chegara yozing. 7-kun: qaysi chegara oson bo‘lganini ikki qator qilib yozing.",
     ),
     "INFJ": _entry(
-        title="Siz — oldindan o‘ylab, odamni eshitadigan odamsiz.",
+        title="Siz — oldindan o‘ylaydigan va odamlarni tinglaydigan odamsiz.",
         summary=(
-            "Sizda gapni aytishdan oldin uning oqibatini ko‘rib chiqish odat bo‘lishi mumkin. "
-            "Yaqin odamning holatini sezasiz va yordamni o‘zingiz taklif qilishingiz mumkin. "
-            "Reja ichingizda tayyor bo‘lsa ham, uni hammaga darrov ochmasligingiz mumkin. "
-            "Boshqalar tinchigida siz charchab qolishingiz ham mumkin.\n\n"
+            "Siz gapirishdan oldin gapingiz nimaga olib kelishini o‘ylaysiz. "
+            "Yaqin odamning holatini sezasiz va yordamni o‘zingiz taklif qilasiz. "
+            "Reja ichingizda tayyor bo‘lsa ham, uni hammaga darrov ochmaysiz. "
+            "Boshqalarni tinchlantirib, o‘zingiz charchab qolasiz.\n\n"
             "Masalan, guruh loyihasida hamma chalg‘igan. Siz muddatni, kim nima qilishini va kim noqulay bo‘lishini oldindan o‘ylaysiz. "
             "Kechasi esa o‘zingiz dam olmasdan ro‘yxat tuzasiz."
         ),
         strengths=[
-            "Oldindan ko‘rish. Muhim ishning keyingi qadamini erta sezishingiz mumkin.",
-            "Eshitish. Odamning so‘zini tuzatishdan oldin tinglashingiz mumkin.",
-            "Tartib. Chalg‘igan ishni bitta ro‘yxatga yig‘ishingiz mumkin.",
+            "Oldindan ko‘rish. Muhim ishning keyingi qadamini erta sezasiz.",
+            "Eshitish. Odamning so‘zini tuzatishdan oldin tinglaysiz.",
+            "Tartib. Chalg‘igan ishni bitta ro‘yxatga yig‘asiz.",
         ],
         challenges=[
-            "Boshqaning kayfini o‘z damingizdan oldinga qo‘yish",
+            "Boshqaning kayfiyatini o‘z damingizdan oldinga qo‘yish",
             "Ichki rejangizni aytmasdan, odam sizni tushunmayapti deb qolish",
         ],
         others=_use(
@@ -197,55 +197,55 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun kechki 20 daqiqani o‘zingiz uchun band qiling va bu vaqtni boshqaga bermang.",
         motivation=(
-            "Do‘st kechqurun yordam so‘rasa, o‘qishni to‘xtatib, ertalab charchab turishingiz mumkin. "
-            "Oila yig‘inida hamma kayfini siz ushlab, o‘z rejangiz qolib ketishi mumkin. "
-            "Bitta aniq «men shu soatdan keyin javob yozaman» qoidasi sizni yengilroq tutishi mumkin."
+            "Do‘st kechqurun yordam so‘rasa, o‘qishni to‘xtatib, ertalab charchab turasiz. "
+            "Oila yig‘inida hamma kayfiyatini siz ushlab, o‘z rejangiz qolib ketadi. "
+            "Bitta aniq «men shu soatdan keyin javob yozaman» qoidasi sizni yengilroq tutadi."
         ),
         work=(
-            "Oldindan tuzilgan, odamga foydasi ko‘rinadigan ish sizga qulayroq kelishi mumkin. "
-            "Jamoa kichik bo‘lsa va rol aniq bo‘lsa, ortiqcha yuk kamayishi mumkin. "
-            "Har kuni reja o‘zgarib tursa, kuch tez ketishi mumkin."
+            "Oldindan tuzilgan, odamga foydasi ko‘rinadigan ish sizga qulay. "
+            "Jamoa kichik bo‘lsa va rol aniq bo‘lsa, ortiqcha yuk kamayadi. "
+            "Har kuni reja o‘zgarib tursa, kuch tez ketadi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "aniq rol, kichik jamoa, oldindan ko‘rinadigan muddat, odamga yordami bor ish."
         ),
         friendship=(
             "Do‘stga yordam berishni yaxshi ko‘rasiz, lekin har safar o‘zingiz yetib borishingiz shart emas. "
-            "«Bugun eshitaman, yechimni ertaga birga qaraymiz» desangiz, do‘stlik ham, damingiz ham saqlanishi mumkin."
+            "«Bugun eshitaman, yechimni ertaga birga qaraymiz» desangiz, do‘stlik ham, damingiz ham saqlanadi."
         ),
         relationship=(
             "Yaqin odam nima o‘ylayotganingizni taxmin qilavermasin. Bitta rejangizni o‘zingiz ayting. "
-            "Tinch vaqtni oldindan belgilasangiz, yaqinlik faqat muammo chiqqanda gaplashishga aylanmasligi mumkin."
+            "Tinch vaqtni oldindan belgilasangiz, yaqinlik faqat muammo chiqqanda gaplashishga aylanmaydi."
         ),
         compatible=(
             "Kelishmovchilikda avval eshitganingizni bir jumlada qaytaring, keyin o‘z xavotiringizni ayting. "
-            "«Men shuni nazarda tutgan edim» deb rejangizni ochsangiz, jimlik adashishga aylanmasligi mumkin."
+            "«Men shuni nazarda tutgan edim» deb rejangizni ochsangiz, u sizni noto‘g‘ri tushunmaydi."
         ),
         difficult=_use(
             "Hamma sizdan maslahat kutadi, siz esa charchagansiz. Yechim: «hozir eshitaman, yechimni ertaga aytaman» deng.",
             "Ichki rejangizni aytmaysiz, keyin xafa bo‘lasiz. Yechim: rejaning bitta qadamini xabarda yozing.",
-            "Boshqaning kayfini tuzatishga kechasi ketadi. Yechim: kechki 20 daqiqani oldindan band qiling.",
+            "Boshqaning kayfiyatini tuzatishga kechasi ketadi. Yechim: kechki 20 daqiqani oldindan band qiling.",
         ),
         plan="1-kun: kechki 20 daqiqani o‘zingizga qo‘ying. 7-kun: qaysi yordamni kechiktirganingizni yozing.",
     ),
     "INTJ": _entry(
-        title="Siz — uzoq reja tuzib, o‘zingiz yuradigan odamsiz.",
+        title="Siz — reja tuzib, mustaqil ishlaydigan odamsiz.",
         summary=(
-            "Sizda maqsadni oldindan qo‘yib, keraksiz qadamni tashlab yuborish odat bo‘lishi mumkin. "
-            "Yolg‘iz ishlaganda tezroq natija chiqishi mumkin. "
-            "Gapni qisqa aytasiz, shuning uchun odam sizni sovuq deb o‘qishi mumkin. "
-            "Reja buzilsa, avval jahlingiz chiqib, keyin yangi yo‘l qidirishingiz mumkin.\n\n"
+            "Siz maqsadni oldindan qo‘yasiz va keraksiz ishni tashlab yuborasiz. "
+            "Yolg‘iz ishlaganda tezroq natija chiqadi. "
+            "Gapni qisqa aytasiz, shuning uchun ba’zilar sizni sovuq deb o‘ylashi mumkin. "
+            "Reja buzilsa, avval jahlingiz chiqib, keyin yangi yo‘l qidirasiz.\n\n"
             "Masalan, semestr boshida fanlarni haftalarga bo‘lib qo‘yasiz. "
             "Guruh esa har kuni rejani o‘zgartiradi. Siz jim ishlaysiz, oxirida esa «nega oldin aytmadingiz» deysiz."
         ),
         strengths=[
-            "Reja. Uzoq ishni bosqichlarga bo‘lib, muddatni ushlashingiz mumkin.",
-            "Tanlash. Keraksiz ishni erta tashlab, asosiy narsaga kuch sarflashingiz mumkin.",
-            "Mustaqil yurish. Yo‘l aniq bo‘lsa, nazoratsiz ham oxiriga yetishingiz mumkin.",
+            "Reja. Uzoq ishni bosqichlarga bo‘lib, muddatni ushlaysiz.",
+            "Tanlash. Keraksiz ishni erta tashlab, asosiy narsaga kuch sarflaysiz.",
+            "Mustaqil yurish. Yo‘l aniq bo‘lsa, nazoratsiz ham oxiriga yetasiz.",
         ],
         challenges=[
-            "Qarorni ichingizda qilib, boshqaga kech ayting",
+            "Qarorni ichingizda qilib, boshqalarga kech aytish",
             "Reja buzilganda butun ish yiqildi deb his qilish",
         ],
         others=_use(
@@ -255,30 +255,30 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun bitta qaroringizning sababini guruhga bir jumla qilib yozing.",
         motivation=(
-            "Guruh har kuni yo‘nalishni o‘zgartirsa, siz ishni to‘xtatib, yolg‘iz qismni qilishingiz mumkin. "
-            "Imtihon oldidan boshqalar kechasi o‘qisa, siz eski rejangizni ushlab, moslasha olmasligingiz mumkin. "
-            "Bitta zaxira soat rejani butunlay tashlashdan saqlashi mumkin."
+            "Guruh har kuni yo‘nalishni o‘zgartirsa, siz ishni to‘xtatib, yolg‘iz qismni qilasiz. "
+            "Imtihon oldidan boshqalar kechasi o‘qisa, siz eski rejangizni ushlab, moslasha olmaysiz. "
+            "Bitta zaxira soat rejani butunlay tashlashdan saqlaydi."
         ),
         work=(
-            "Uzoq muddatli, aniq natijali va ortiqcha yig‘ilishi kam ish sizga qulayroq kelishi mumkin. "
-            "Jamoa qarorni qisqa yozsa, siz ham o‘z qismingizni o‘z vaqtida yopishingiz mumkin. "
-            "Har soatda yo‘nalish o‘zgarsa, sifat tushishi mumkin."
+            "Uzoq muddatli, aniq natijali va ortiqcha yig‘ilishi kam ish sizga qulay. "
+            "Jamoa qarorni qisqa yozsa, siz ham o‘z qismingizni o‘z vaqtida yopasiz. "
+            "Har soatda yo‘nalish o‘zgarsa, sifat tushadi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "uzoq loyiha, aniq natija, kam yig‘ilish, mustaqil qism."
         ),
         friendship=(
-            "Do‘stga har kuni uzun suhbat shart emas. Haftada bitta aniq uchrashuv yaqinlikni ushlab turishi mumkin. "
+            "Do‘stga har kuni uzun suhbat shart emas. Haftada bitta aniq uchrashuv yaqinlikni ushlab turadi. "
             "Javobingiz qisqa bo‘lsa, «hozir bandman, kechqurun yozaman» deb vaqtni ayting."
         ),
         relationship=(
             "Yaqin odam hisni eshitishni xohlasa, yechimdan oldin bir jumla qo‘shing: «bu og‘ir ekan». "
-            "Rejangizni yashirsangiz, u nazorat deb o‘qilishi mumkin. Bitta sababni oching."
+            "Rejangizni yashirsangiz, buni nazorat deb tushunishi mumkin. Bitta sababni oching."
         ),
         compatible=(
             "Bahsda avval raqibning bitta kuchli jihatini ayting, keyin o‘z rejangizni qo‘ying. "
-            "«Men shu muddatni nazarda tutgan edim» desangiz, qisqa ohang adashishga aylanmasligi mumkin."
+            "«Men shu muddatni nazarda tutgan edim» desangiz, u sizni noto‘g‘ri tushunmaydi."
         ),
         difficult=_use(
             "Qaror ichingizda qoladi, guruh kech biladi. Yechim: qaror va sababini bugun bitta xabarda yozing.",
@@ -290,15 +290,15 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
     "INTP": _entry(
         title="Siz — avval sababini tushunib oladigan odamsiz.",
         summary=(
-            "Sizda yangi narsani qilishdan oldin «nima uchun» deb so‘rash odat bo‘lishi mumkin. "
-            "Tushunarsiz qoidani ko‘r-ko‘rona bajarish qiyin kelishi mumkin. "
-            "G‘oya ko‘p chiqadi, lekin oxirgi rasmiylashtirish cho‘zilishi mumkin. "
-            "Hisni ichingizda tahlil qilib, kech aytishingiz mumkin.\n\n"
+            "Siz yangi ishni boshlashdan oldin «nima uchun?» deb so‘raysiz. "
+            "Tushunarsiz qoidani ko‘r-ko‘rona bajarish qiyin keladi. "
+            "Fikringiz ko‘p, lekin ishni oxirigacha tugatish cho‘ziladi. "
+            "Ko‘nglingizdagini uzoq o‘ylab, kech aytasiz.\n\n"
             "Masalan, guruh topshirig‘ida hamma dizayn tanlaydi. Siz esa «bu talab nima demoqchi?» deb savol berasiz. "
             "Savol to‘g‘ri, lekin muddat yaqinlashganda hujjat hali ochiq qoladi."
         ),
         strengths=[
-            "Savol. Chalkash topshiriqning zaif joyini erta topishingiz mumkin.",
+            "Savol. Chalkash topshiriqning zaif joyini erta topasiz.",
             "Tahlil. Bir nechta yo‘lni solishtirib, sababini ayta olasiz.",
             "O‘rganish. Qiziq mavzuga chuqur kirib, boshqaga tushuntira olasiz.",
         ],
@@ -313,30 +313,30 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun ochiq ishning «tugadi» degan holatini bir jumla qilib yozing.",
         motivation=(
-            "Ma’ruza qiziq bo‘lsa, kechgacha o‘qishingiz mumkin. "
-            "Oddiy hisobot esa bir necha kun ochiq yotishi mumkin, chunki u savol bermaydi. "
-            "Hisobotga ham bitta «nima uchun kerak» jumlasini qo‘ssangiz, yakunlash osonlashishi mumkin."
+            "Ma’ruza qiziq bo‘lsa, kechgacha o‘qiysiz. "
+            "Oddiy hisobot esa bir necha kun ochiq yotadi, chunki u savol bermaydi. "
+            "Hisobotga ham bitta «nima uchun kerak» jumlasini qo‘ssangiz, yakunlash osonlashadi."
         ),
         work=(
-            "Murakkab savolni yechadigan, lekin oxirida qisqa xulosa so‘raladigan ish sizga qulayroq kelishi mumkin. "
-            "Jamoa sizdan faqat g‘oya emas, bitta yozma xulosa ham kutsa, ish yopilishi mumkin. "
-            "Cheksiz muhokama muddatni yeb qo‘yishi mumkin."
+            "Murakkab savolni yechadigan, lekin oxirida qisqa xulosa so‘raladigan ish sizga qulay. "
+            "Jamoa sizdan faqat g‘oya emas, bitta yozma xulosa ham kutsa, ish yopiladi. "
+            "Cheksiz muhokama ko‘p vaqtni oladi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "murakkab savol, tinch o‘qish, qisqa xulosa, aniq muddat."
         ),
         friendship=(
-            "Do‘st bilan mavzuni chuqur so‘rash sizni yaqinlashtirishi mumkin. "
+            "Do‘st bilan mavzuni chuqur so‘rash sizni yaqinlashtiradi. "
             "Lekin har suhbat tahlil bo‘lmasin: haftada bir marta oddiy «qalaysan» xabari ham yetadi."
         ),
         relationship=(
             "Yaqin odam yechim emas, yonida turishni so‘rasa, avval 10 daqiqa tinglang. "
-            "Sababni keyin so‘rang. Aks holda g‘amxo‘rlik imtihondek tuyulishi mumkin."
+            "Sababni keyin so‘rang. Aks holda g‘amxo‘rlik imtihondek tuyuladi."
         ),
         compatible=(
             "Bahsda o‘z fikringizni aytishdan oldin suhbatdoshning jumlasini qaytaring. "
-            "«Tushundim, siz shuni deyapsiz» desangiz, savol hujumdek eshitilmasligi mumkin."
+            "«Tushundim, siz shuni deyapsiz» desangiz, savol hujumdek eshitilmaydi."
         ),
         difficult=_use(
             "Savol ko‘p, hujjat ochiq qoladi. Yechim: savoldan keyin bugungi 15 daqiqalik qadamni yozing.",
@@ -346,19 +346,19 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         plan="1-kun: ochiq ishning tugash jumlasini yozing. 7-kun: qaysi savol ishni surganini belgilang.",
     ),
     "ISFP": _entry(
-        title="Siz — o‘z ritmingizda ish qiladigan odamsiz.",
+        title="Siz — ishni shoshmasdan, o‘z yo‘lida qiladigan odamsiz.",
         summary=(
-            "Sizda ishni o‘z uslubingiz va o‘z vaqtingiz bilan qilish odat bo‘lishi mumkin. "
-            "Majburan tezlashtirish sifatni tushirishi mumkin. "
-            "E’tirozni ichingizda saqlab, jim davom etishingiz mumkin. "
-            "Qo‘l bilan yoki ko‘z bilan ko‘rinadigan ishda ochilishingiz osonroq bo‘lishi mumkin.\n\n"
+            "Siz ishni o‘z uslubingizda va o‘z vaqtingizda qilishni yoqtirasiz. "
+            "Majburan tezlashtirish sifatni tushiradi. "
+            "E’tirozni ichingizda saqlab, jim davom etasiz. "
+            "Qo‘l bilan yoki ko‘z bilan ko‘rinadigan ishda ochilishingiz osonroq bo‘ladi.\n\n"
             "Masalan, guruh slaydni kechasi qayta yasashni so‘raydi. Siz charchagansiz, lekin rad eta olmaysiz. "
             "Slayd chiqadi, ertalab esa darsda jim o‘tirasiz."
         ),
         strengths=[
-            "Did. Ko‘rinadigan ishda ortiqcha narsani olib tashlashingiz mumkin.",
-            "Sabr. O‘z ritmingizda sifatli yakun topishingiz mumkin.",
-            "Sezuv. Yaqin odamning holatini so‘zdan oldin payqashingiz mumkin.",
+            "Did. Ko‘rinadigan ishda ortiqcha narsani olib tashlaysiz.",
+            "Sabr. O‘z tezligingizda sifatli yakun topasiz.",
+            "Sezuv. Yaqin odamning holatini aytmasidan oldin sezasiz.",
         ],
         challenges=[
             "Noqulay ishga jim rozi bo‘lib, keyin charchash",
@@ -366,57 +366,57 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ],
         others=_use(
             "Ko‘rinadigan ishda bitta namunani erta ko‘rsating, oxirida katta o‘zgarish kamayadi.",
-            "Ritmni himoya qiling: «bu qismga 30 daqiqa kerak» deb yozing.",
+            "O‘z vaqtingizni himoya qiling: «bu qismga 30 daqiqa kerak» deb yozing.",
             "Fikringizni avval bitta odamga ayting, keyin guruhga chiqing.",
         ),
         advice="Bugun noqulay iltimosga «bugun sig‘maydi, ertaga 30 daqiqa bor» deb yozing.",
         motivation=(
-            "Slayd yoki rasm o‘z qo‘lingizdan chiqsa, vaqt tez o‘tishi mumkin. "
-            "Lekin kimdir har besh daqiqada tuzatish yuborsa, ishni yopib qo‘yishingiz mumkin. "
-            "Bitta ko‘rsatish vaqti belgilansa, ritm saqlanishi mumkin."
+            "Slayd yoki rasm o‘z qo‘lingizdan chiqsa, vaqt tez o‘tadi. "
+            "Lekin kimdir har besh daqiqada tuzatish yuborsa, ishni yopib qo‘yasiz. "
+            "Bitta ko‘rsatish vaqti belgilansa, o‘z tezligingizda ishlaysiz."
         ),
         work=(
-            "Qo‘l yoki ko‘z bilan ko‘rinadigan, o‘z sur’atida bajariladigan ish sizga qulayroq kelishi mumkin. "
-            "Jamoa namuna ko‘rsatish vaqtini oldindan qo‘ysa, siz ham muddatga ulgurishingiz mumkin. "
-            "Doimiy nazorat ostida sifat tushishi mumkin."
+            "Qo‘l yoki ko‘z bilan ko‘rinadigan, o‘z sur’atida bajariladigan ish sizga qulay. "
+            "Jamoa namuna ko‘rsatish vaqtini oldindan qo‘ysa, siz ham muddatga ulgurasiz. "
+            "Doimiy nazorat ostida sifat tushadi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "ko‘rinadigan natija, o‘z sur’ati, kam nazorat, aniq namunaviy ko‘rsatish."
         ),
         friendship=(
-            "Do‘st bilan yonma-yon ish qilish sizga uzun maslahatdan yaqinroq kelishi mumkin. "
+            "Do‘st bilan yonma-yon ish qilish sizga uzun maslahatdan yaqinroq keladi. "
             "Chaqiruv ko‘p bo‘lsa, bittasini tanlab, qolganiga aniq vaqt ayting."
         ),
         relationship=(
             "Yaqin odam sizdan tez javob kutsa, jimlikni tushuntiring: «o‘ylayapman, kechqurun aytaman». "
-            "Hisni she’rdek yashirish shart emas. Bitta oddiy jumla ham yetadi."
+            "Hissingizni yashirish shart emas. Bitta oddiy jumla ham yetadi."
         ),
         compatible=(
             "Norozi bo‘lsangiz, avval nima og‘irligini ayting, keyin nima xohlayotganingizni qo‘shing. "
-            "«Bu usul menga siqiladi, shu variantni sinaylik» desangiz, jimlik rad etishdek o‘qilmasligi mumkin."
+            "«Bu usul menga qiyin, boshqasini sinab ko‘raylik» desangiz, jimlik rad etishdek tushunilmaydi."
         ),
         difficult=_use(
             "Kechasi qayta ishlashni so‘rashadi, siz jim rozi bo‘lasiz. Yechim: «ertaga 30 daqiqa» deb yozing.",
             "Fikringiz bor, lekin guruhda demaysiz. Yechim: avval bitta odamga ovozli xabar yuboring.",
             "Har besh daqiqada tuzatish kelsa, ishni yopasiz. Yechim: ko‘rsatish vaqtini oldindan belgilang.",
         ),
-        plan="1-kun: bitta iltimosga aniq vaqt yozing. 7-kun: qaysi ish o‘z ritmingizda yaxshi chiqqanini belgilang.",
+        plan="1-kun: bitta iltimosga aniq vaqt yozing. 7-kun: qaysi ish o‘z tezligingizda yaxshi chiqqanini belgilang.",
     ),
     "ISFJ": _entry(
-        title="Siz — yaqinlaringizni eslab, yonida turadigan odamsiz.",
+        title="Siz — yaqinlariga g‘amxo‘rlik qiladigan odamsiz.",
         summary=(
-            "Sizda yaqin odamning mayda ehtiyojini eslab qolish odat bo‘lishi mumkin. "
-            "Vazifa aniq bo‘lsa, uni oxirigacha olib borishingiz mumkin. "
-            "O‘zingizga vaqt ajratishni unutib, boshqaning ishini olishingiz mumkin. "
-            "O‘zgarish birdan kelsa, avval xavotir, keyin moslashish kelishi mumkin.\n\n"
+            "Siz yaqin odamingizga nima kerakligini eslab qolasiz. "
+            "Vazifa aniq bo‘lsa, uni oxirigacha olib borasiz. "
+            "O‘zingizga vaqt ajratishni unutib, boshqaning ishini olasiz. "
+            "O‘zgarish birdan kelsa, avval xavotir, keyin moslashish keladi.\n\n"
             "Masalan, kursdosh kasal bo‘lib, konspekt so‘raydi. Siz yuborasiz, keyin uning topshirig‘iga ham yordamlashasiz. "
             "O‘z muddatingiz esa tungi soatga qoladi."
         ),
         strengths=[
-            "Eslab qolish. Yaqin odam aytgan mayda narsani yodda tutishingiz mumkin.",
-            "Mas’uliyat. Aniq vazifani oxirigacha yetkazishingiz mumkin.",
-            "Tinch yordam. Shovqinsiz, o‘z vaqtida yonida turishingiz mumkin.",
+            "Eslab qolish. Yaqin odam aytgan mayda narsani yodda tutasiz.",
+            "Mas’uliyat. Aniq vazifani oxirigacha yetkazasiz.",
+            "Tinch yordam. Shovqinsiz, o‘z vaqtida yonida turasiz.",
         ],
         challenges=[
             "O‘z ishingizdan oldin boshqaning ishini olish",
@@ -429,17 +429,17 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun yordam so‘rovidan bittasini qoldiring, o‘z ishingizga 25 daqiqa qo‘ying.",
         motivation=(
-            "Uydagilar yoki kursdosh kechqurun yordam so‘rasa, o‘z rejangiz surilishi mumkin. "
-            "Eslab qolgan mayda ishlar kun bo‘yi sizda yurishi mumkin. "
-            "Ularni bitta ro‘yxatga yozib, bugungi bittasini tanlasangiz, boshingiz yengillashishi mumkin."
+            "Uydagilar yoki kursdosh kechqurun yordam so‘rasa, o‘z rejangiz suriladi. "
+            "Eslab qolgan mayda ishlar kun bo‘yi sizda yuradi. "
+            "Ularni bitta ro‘yxatga yozib, bugungi bittasini tanlasangiz, boshingiz yengillashadi."
         ),
         work=(
-            "Aniq topshiriq, tushunarli muddat va odamga aniq foydasi bor ish sizga qulayroq kelishi mumkin. "
-            "Jamoa kim nima qilishini yozsa, siz ortiqcha yuk olmasligingiz mumkin. "
-            "Har kuni qoida o‘zgarsa, xavotir oshishi mumkin."
+            "Aniq topshiriq, tushunarli muddat va odamga aniq foydasi bor ish sizga qulay. "
+            "Jamoa kim nima qilishini yozsa, siz ortiqcha yuk olmaysiz. "
+            "Har kuni qoida o‘zgarsa, xavotir oshadi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "aniq topshiriq, barqaror muddat, kichik guruh, ko‘rinadigan yordam."
         ),
         friendship=(
@@ -447,8 +447,8 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
             "Lekin har safar yetib borish shart emas. «Bugun konspekt yuboraman, qolganini ertaga» deng."
         ),
         relationship=(
-            "Yaqin odam sizning yordamingizni odat deb qabul qilmasin. O‘z charchoqlingizni ham ayting. "
-            "«Bugun men ham dam olaman» degan jumla munosabatni buzmasligi, aniqlashtirishi mumkin."
+            "Yaqin odam sizning yordamingizni odat deb qabul qilmasin. Charchaganingizni ham ayting. "
+            "«Bugun men ham dam olaman» degan jumla munosabatni buzmaydi, aksincha, oydinlashtiradi."
         ),
         compatible=(
             "Xafa bo‘lsangiz, yordamni to‘xtatib jim yurmang. Bitta jumla ayting: «bu safar og‘ir bo‘ldi». "
@@ -464,21 +464,21 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
     "ISTJ": _entry(
         title="Siz — so‘zida turib, tartib bilan ishlaydigan odamsiz.",
         summary=(
-            "Sizda aytgan vaqtda ishni topshirish va qoidani aniq saqlash odat bo‘lishi mumkin. "
-            "Tafsilotni ko‘rasiz va xatoni erta ushlashingiz mumkin. "
+            "Siz ishni aytgan vaqtingizda topshirasiz va qoidaga amal qilasiz. "
+            "Tafsilotni ko‘rasiz va xatoni erta ushlaysiz. "
             "Reja buzilsa, avval nima noto‘g‘ri ketganini tuzatmoqchi bo‘lasiz. "
-            "Boshqalar erkinroq yursa, siz shoshilishingiz mumkin.\n\n"
+            "Boshqalar tartibsiz ishlasa, asabiylashasiz.\n\n"
             "Masalan, laboratoriya hisobotida jadvalni o‘zingiz to‘ldirasiz, chunki guruh kechikadi. "
-            "Hisobot toza chiqadi, lekin siz guruhga ishonish qiyinlashadi."
+            "Hisobot toza chiqadi, lekin guruhga ishonishingiz qiyinlashadi."
         ),
         strengths=[
-            "So‘z. Belgilangan muddatni ushlashga intilishingiz mumkin.",
-            "Tafsilot. Xatoni hisobot yoki ro‘yxatda erta ko‘rishingiz mumkin.",
-            "Tartib. Chalkash ishni qadam-baqadam yopishingiz mumkin.",
+            "So‘z. Belgilangan muddatni ushlashga intilasiz.",
+            "Tafsilot. Xatoni hisobot yoki ro‘yxatda erta ko‘rasiz.",
+            "Tartib. Chalkash ishni qadam-baqadam yopasiz.",
         ],
         challenges=[
             "Reja buzilganda butun ish to‘xtadi deb his qilish",
-            "Boshqaning erkin usulini xato deb o‘qish",
+            "Boshqaning erkin usulini xato deb o‘ylash",
         ],
         others=_use(
             "Muddatni ushlaganingizni guruhga namuna qiling, hammasini o‘zingiz yopmang.",
@@ -487,17 +487,17 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun buzilgan bitta qismga sodda yechim tanlang va qolganini ertaga yozing.",
         motivation=(
-            "Jadval o‘z joyida bo‘lsa, imtihon oldi tinchroq o‘tishi mumkin. "
-            "Guruh kechki payt yangi talab yuborsa, siz butun kuni qayta boshlamoqchi bo‘lishingiz mumkin. "
-            "Asosiy qismni saqlab, yangi talabni ertangi ro‘yxatga qo‘yish kifoya qilishi mumkin."
+            "Jadval o‘z joyida bo‘lsa, imtihon oldi tinchroq o‘tadi. "
+            "Guruh kechki payt yangi talab yuborsa, siz butun kuni qayta boshlamoqchi bo‘lasiz. "
+            "Asosiy qismni saqlab, yangi talabni ertangi ro‘yxatga qo‘yish kifoya qiladi."
         ),
         work=(
-            "Aniq qoida, tekshiriladigan natija va barqaror muddat bor ish sizga qulayroq kelishi mumkin. "
+            "Aniq qoida, tekshiriladigan natija va barqaror muddat bor ish sizga qulay. "
             "Jamoa o‘zgarishni oldindan yozsa, siz moslasha olasiz. "
-            "Har soatda yangi buyruq kelsa, tartib foyda o‘rniga to‘siq bo‘lishi mumkin."
+            "Har soatda yangi buyruq kelsa, tartib foyda o‘rniga to‘siq bo‘ladi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "aniq qoida, tekshiriladigan natija, barqaror muddat, yozma topshiriq."
         ),
         friendship=(
@@ -505,12 +505,12 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
             "Do‘st rejani o‘zgartirsa, avval nima uchun o‘zgarganini so‘rang, keyin yangi vaqtni yozing."
         ),
         relationship=(
-            "Yaqin odam erkinroq yashasa, buni hurmatsizlik deb o‘qimang. Bitta muhim qoidani ayting, qolganini qo‘yib bering. "
-            "«Menga muddat muhim, qolgan joyda sen tanla» desangiz, nazorat kamayishi mumkin."
+            "Yaqin odam erkinroq yashasa, buni hurmatsizlik deb tushunmang. Bitta muhim qoidani ayting, qolganini qo‘yib bering. "
+            "«Menga muddat muhim, qolgan joyda sen tanla» desangiz, nazorat kamayadi."
         ),
         compatible=(
             "Tuzatishdan oldin bitta to‘g‘ri qilingan joyini ayting. "
-            "Keyin xatoni ko‘rsating. Shunda gap hujum emas, yordam bo‘lib eshitilishi mumkin."
+            "Keyin xatoni ko‘rsating. Shunda gap hujum emas, yordam bo‘lib eshitiladi."
         ),
         difficult=_use(
             "Guruh kechikadi, siz hammasini o‘zingiz yopasiz. Yechim: o‘z qismingizni yoping, qolganiga muddat yozing.",
@@ -522,17 +522,17 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
     "ISTP": _entry(
         title="Siz — muammoni joyida yechadigan odamsiz.",
         summary=(
-            "Sizda uzoq muhokamadan ko‘ra buzilgan narsani joyida tuzatish odat bo‘lishi mumkin. "
-            "Qo‘lingiz tegadigan ishda tez yo‘l topishingiz mumkin. "
-            "Nima qilganingizni tushuntirishni keyinga qoldirishingiz mumkin. "
-            "Tez qaror to‘g‘ri chiqsa ham, katta xaridda shoshilish xavfli bo‘lishi mumkin.\n\n"
+            "Siz uzoq gaplashgandan ko‘ra, buzilgan narsani darrov tuzatishni yoqtirasiz. "
+            "Qo‘lingiz tegadigan ishda tez yo‘l topasiz. "
+            "Nima qilganingizni tushuntirishni keyinga qoldirasiz. "
+            "Tez qaroringiz ko‘pincha to‘g‘ri chiqadi, lekin katta xaridda shoshilish xavfli.\n\n"
             "Masalan, guruh chatida printer buzilgani haqida bahs ketadi. "
             "Siz borib qog‘ozni to‘g‘rilaysiz. Muammo yopiladi, lekin hisobotda nima bo‘lgani yozilmaydi."
         ),
         strengths=[
-            "Joyida yechish. Buzilgan narsani gapirishdan oldin tuzatishingiz mumkin.",
-            "Tinch qo‘l. Shoshilinch vaziyatda ortiqcha shovqinsiz ishlashingiz mumkin.",
-            "Sinash. Nazariyani emas, ishlaydigan usulni tekshirishingiz mumkin.",
+            "Joyida yechish. Buzilgan narsani gapirishdan oldin tuzatasiz.",
+            "Tinch qo‘l. Shoshilinch vaziyatda ortiqcha shovqinsiz ishlaysiz.",
+            "Sinash. Nazariyani emas, ishlaydigan usulni tekshirasiz.",
         ],
         challenges=[
             "Qilgan ishni tushuntirmasdan keyingi odamga qoldirish",
@@ -545,21 +545,21 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun yechgan bitta muammo haqida uchta qator yozuv qoldiring.",
         motivation=(
-            "Laboratoriya yoki usta ishida qo‘l tekkanda vaqt sezilmasligi mumkin. "
-            "Uzun yig‘ilishda esa telefonni ochib, ishdan chiqib ketishingiz mumkin. "
-            "Yig‘ilishga «oxirida nima qaror bo‘ladi» deb bir savol qo‘ysangiz, o‘tirish foydaliroq bo‘lishi mumkin."
+            "Laboratoriya yoki usta ishida qo‘l tekkanda vaqt sezilmaydi. "
+            "Uzun yig‘ilishda esa telefonni ochib, ishdan chiqib ketasiz. "
+            "Yig‘ilishga «oxirida nima qaror bo‘ladi» deb bir savol qo‘ysangiz, o‘tirish foydaliroq bo‘ladi."
         ),
         work=(
-            "Qo‘l tegadigan, natijasi darrov ko‘rinadigan va ortiqcha yig‘ilishi kam ish sizga qulayroq kelishi mumkin. "
+            "Qo‘l tegadigan, natijasi darrov ko‘rinadigan va ortiqcha yig‘ilishi kam ish sizga qulay. "
             "Jamoa yechimni qisqa yozishni so‘rasa, keyingi odam ham tushunadi. "
-            "Faqat gapiriladigan ish sizni tez charchatishi mumkin."
+            "Faqat gapiriladigan ish sizni tez charchatadi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "qo‘l tegadigan ish, darrov ko‘rinadigan natija, kam yig‘ilish, qisqa yozuv."
         ),
         friendship=(
-            "Do‘stga yordam ko‘pincha gap emas, ish bo‘lishi mumkin. "
+            "Do‘stga yordam ko‘pincha gap emas, ish bo‘ladi. "
             "Shundan keyin ham bitta xabar yozing, aks holda yaqinlik faqat muammo chiqqanda ko‘rinadi."
         ),
         relationship=(
@@ -568,7 +568,7 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         compatible=(
             "Bahs cho‘zilsa, muammoni bitta jumlada ayting va nima sinab ko‘rganingizni qo‘shing. "
-            "«Keling, shuni tekshiramiz» desangiz, gap aylanib o‘tirmasligi mumkin."
+            "«Keling, shuni tekshiramiz» desangiz, gap aylanib o‘tirmaydi."
         ),
         difficult=_use(
             "Muammo yopiladi, yozuv qolmaydi. Yechim: yechimdan keyin uchta qator yozing.",
@@ -578,19 +578,19 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         plan="1-kun: bitta yechimga uchta qator yozing. 7-kun: qaysi qarorni kechiktirganingiz foyda berganini belgilang.",
     ),
     "ENFP": _entry(
-        title="Siz — yangi g‘oyaga tez isinadigan odamsiz.",
+        title="Siz — yangi fikrlarga tez qiziqadigan odamsiz.",
         summary=(
-            "Sizda yangi imkoniyatni ko‘rib, odamlarni unga tortish odat bo‘lishi mumkin. "
-            "Suhbatda kayfiyatni ko‘tarishingiz mumkin. "
-            "Bir haftada bir nechta ish ochilsa, oxiri chala qolishi mumkin. "
-            "Qiziqish tushsa, boshlagan narsani keyinga surishingiz mumkin.\n\n"
+            "Siz yangi imkoniyatni ko‘rasiz va odamlarni unga qiziqtirasiz. "
+            "Suhbatda kayfiyatni ko‘tarasiz. "
+            "Bir haftada bir nechta ish ochilsa, oxiri chala qoladi. "
+            "Qiziqish tushsa, boshlagan narsani keyinga surasiz.\n\n"
             "Masalan, dushanbada yangi to‘garak, chorshanbada loyiha, juma kuni esa do‘stingizga yordam va’da qilasiz. "
             "Yakshanba hech biri oxiriga yetmaganini ko‘rasiz."
         ),
         strengths=[
-            "Boshlash. Yangi ishga odamni tez qo‘shib yuborishingiz mumkin.",
-            "Aloqa. Turli odamlar orasida umumiy nuqta topishingiz mumkin.",
-            "Kayf. Qiyin kunda ham bitta yo‘l ko‘rsatishingiz mumkin.",
+            "Boshlash. Yangi ishga odamni tez qo‘shib yuborasiz.",
+            "Aloqa. Turli odamlar orasida umumiy nuqta topasiz.",
+            "Kayfiyat. Qiyin kunda ham bitta yo‘l ko‘rsatasiz.",
         ],
         challenges=[
             "Bir nechta ishni birdan ochib, oxirini qoldirish",
@@ -603,52 +603,52 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun ochiq ishlardan bittasini tanlang, yangi g‘oyani alohida ro‘yxatga yozing.",
         motivation=(
-            "Yangi to‘garak e’lonini ko‘rsangiz, darrov yozilishingiz mumkin. "
-            "Eski topshiriq esa jildsiz qolib, kayf tushishi mumkin. "
+            "Yangi to‘garak e’lonini ko‘rsangiz, darrov yozilasiz. "
+            "Eski topshiriq esa chala qolib, kayfiyatingiz tushadi. "
             "Yangi narsani ro‘yxatga yozib, bugun eskisining bitta sahifasini yopsangiz, ikkalasi ham saqlanadi."
         ),
         work=(
-            "Yangi odam, yangi mavzu va erkin taklif bor ish sizga qulayroq kelishi mumkin. "
-            "Jamoa yakun uchun bitta mas’ul va bitta muddat qo‘ysa, g‘oya chala qolmasligi mumkin. "
-            "Har kuni yangi yo‘nalish ochilsa, hech biri tugamasligi mumkin."
+            "Yangi odam, yangi mavzu va erkin taklif bor ish sizga qulay. "
+            "Jamoa yakun uchun bitta mas’ul va bitta muddat qo‘ysa, g‘oya chala qolmaydi. "
+            "Har kuni yangi yo‘nalish ochilsa, hech biri tugamaydi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "yangi odam, yangi mavzu, erkin taklif, bitta aniq yakun."
         ),
         friendship=(
             "Ko‘p odam bilan tez chiqishasiz. Yaqinlik uchun haftada bitta odamga alohida vaqt qo‘ying. "
-            "Va’dani kalendarga yozsangiz, kayf o‘tgach ham uchrashuv qoladi."
+            "Va’dani kalendarga yozsangiz, qiziqish o‘tgach ham uchrashuv qoladi."
         ),
         relationship=(
             "Yaqin odam barqaror vaqt kutsa, har safar yangi reja taklif qilmang. "
-            "Bitta kichik odat, masalan payshanba kechki qo‘ng‘iroq, ishonchni ushlashi mumkin."
+            "Bitta kichik odat, masalan payshanba kechki qo‘ng‘iroq, ishonchni ushlaydi."
         ),
         compatible=(
             "Bahsda yangi yo‘lni aytishdan oldin hozirgi ishning bitta ochiq joyini yoping. "
-            "«Bu g‘oyani ro‘yxatga yozdim, bugun eskisini tugatamiz» desangiz, suhbat ham, ish ham yurishi mumkin."
+            "«Bu g‘oyani ro‘yxatga yozdim, bugun eskisini tugatamiz» desangiz, suhbat ham, ish ham yuradi."
         ),
         difficult=_use(
             "Bir haftada uchta ish ochiladi. Yechim: yangisini ro‘yxatga yozing, bugun bittasini yoping.",
             "Qiziqish tushsa, topshiriq yotadi. Yechim: 15 daqiqada eng kichik qismni bajaring.",
-            "Va’da kayf bilan beriladi, keyin unutiladi. Yechim: va’dani darrov kalendarga qo‘ying.",
+            "Va’da yaxshi kayfiyatda beriladi, keyin unutiladi. Yechim: va’dani darrov kalendarga qo‘ying.",
         ),
         plan="1-kun: ochiq ishlardan bittasini tanlang. 7-kun: yopilgan ish va ro‘yxatdagi g‘oyani ajrating.",
     ),
     "ENFJ": _entry(
-        title="Siz — odamlarni bir joyga yig‘adigan odamsiz.",
+        title="Siz — odamlarni birlashtiradigan odamsiz.",
         summary=(
-            "Sizda guruhdagi odamni ko‘rib, ularni umumiy ishga chorlash odat bo‘lishi mumkin. "
-            "Kimning kayfi tushganini sezishingiz mumkin. "
-            "Maslahatni odam so‘ramasdan berib yuborishingiz mumkin. "
-            "Hamma yaxshi bo‘lsin deb, o‘z damingizni unutishingiz mumkin.\n\n"
+            "Siz odamlarni bitta ish atrofida yig‘asiz. "
+            "Kimning kayfiyati tushganini sezasiz. "
+            "Maslahatni odam so‘ramasdan berib yuborasiz. "
+            "Hamma yaxshi bo‘lsin deb, o‘z damingizni unutasiz.\n\n"
             "Masalan, kursdoshlar janjallashadi. Siz yarashtirasiz, keyin ikkalasining topshirig‘iga ham qaraysiz. "
             "Kechqurun o‘zingizga vaqt qolmaydi."
         ),
         strengths=[
-            "Yig‘ish. Tarqalgan guruhni bitta ish atrofida tutishingiz mumkin.",
-            "Sezish. Kim chetda qolganini payqab, uni gapga qo‘shishingiz mumkin.",
-            "Mas’ul kayf. Qiyin kunda odamga aniq keyingi qadam aytishingiz mumkin.",
+            "Yig‘ish. Tarqalgan guruhni bitta ish atrofida tutasiz.",
+            "Sezish. Kim chetda qolganini payqab, uni gapga qo‘shasiz.",
+            "G‘amxo‘rlik. Qiyin kunda odamga aniq keyingi qadam aytasiz.",
         ],
         challenges=[
             "So‘ralmagan maslahat berib, odamni siqish",
@@ -661,30 +661,30 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun maslahat berishdan oldin «eshitaymi yoki yo‘l aytaymi?» deb so‘rang.",
         motivation=(
-            "Guruh tarqalsa, siz yig‘ishga kuch sarflab, o‘z topshirig‘ingiz kechikishi mumkin. "
-            "Do‘st xafa bo‘lsa, kechagacha yonida o‘tirib, ertalab darsga charchab borishingiz mumkin. "
-            "Yordamga soat qo‘yish sizni ham, do‘stni ham saqlashi mumkin."
+            "Guruh tarqalsa, siz yig‘ishga kuch sarflab, o‘z topshirig‘ingiz kechikadi. "
+            "Do‘st xafa bo‘lsa, kechagacha yonida o‘tirib, ertalab darsga charchab borasiz. "
+            "Yordamga soat qo‘yish sizni ham, do‘stni ham saqlaydi."
         ),
         work=(
-            "Odamlar bilan, aniq maqsadli va rollari yozilgan ish sizga qulayroq kelishi mumkin. "
+            "Odamlar bilan, aniq maqsadli va rollari yozilgan ish sizga qulay. "
             "Jamoa sizdan ham yakun kutsa, faqat ruhlantirish emas, natija ham chiqadi. "
-            "Cheksiz g‘amxo‘rlik muddatni yeyishi mumkin."
+            "Cheksiz g‘amxo‘rlik ko‘p vaqtni oladi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "odam bilan ish, aniq maqsad, yozilgan rol, o‘z damingiz saqlanadigan jadval."
         ),
         friendship=(
-            "Do‘stlar sizni yig‘uvchi deb bilishi mumkin. Ba’zan o‘zingiz ham chaqirilishingiz kerak. "
+            "Do‘stlar sizni yig‘uvchi deb biladi. Ba’zan o‘zingiz ham chaqirilishingiz kerak. "
             "Haftada bitta uchrashuvni boshqa odam tashkil qilsin, siz faqat boring."
         ),
         relationship=(
-            "Yaqin odamning kayfini tuzatish sizning asosiy ishingiz emas. "
-            "«Bugun men ham charchadim» desangiz, munosabat tengroq turishi mumkin."
+            "Yaqin odamning kayfiyatini tuzatish sizning asosiy ishingiz emas. "
+            "«Bugun men ham charchadim» desangiz, munosabat tengroq turadi."
         ),
         compatible=(
             "Nizo chiqsa, ikki tomonni emas, bitta keyingi qadamni ayting. "
-            "«Hozir kim nima qiladi?» deb so‘rasangiz, yarashtirish sizda qolmasligi mumkin."
+            "«Hozir kim nima qiladi?» deb so‘rasangiz, yarashtirish sizda qolmaydi."
         ),
         difficult=_use(
             "So‘ralmagan maslahat odamni siqadi. Yechim: avval eshitish yoki yo‘l aytishni so‘rang.",
@@ -694,23 +694,23 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         plan="1-kun: maslahatdan oldin savol bering. 7-kun: o‘zingiz dam olgan bitta kechqurunni belgilang.",
     ),
     "ENTJ": _entry(
-        title="Siz — maqsad qo‘yib, ishni siljitadigan odamsiz.",
+        title="Siz — maqsad qo‘yib, ishni oldinga yurgizadigan odamsiz.",
         summary=(
-            "Sizda natijani ko‘rib, odamlarni shu natija tomon yurgizish odat bo‘lishi mumkin. "
-            "Qaror tez chiqishi mumkin. "
-            "Ohang qattiq bo‘lsa, to‘g‘ri gap ham og‘ir eshitilishi mumkin. "
-            "Boshqaning sekin usulini vaqt yo‘qotish deb o‘qishingiz mumkin.\n\n"
+            "Siz natijani oldindan ko‘rasiz va odamlarni shunga yetaklaysiz. "
+            "Qaror tez chiqadi. "
+            "Ohang qattiq bo‘lsa, to‘g‘ri gap ham og‘ir eshitiladi. "
+            "Boshqaning sekin usulini vaqt yo‘qotish deb o‘ylaysiz.\n\n"
             "Masalan, tadbirgacha ikki kun bor. Siz ro‘yxat yuborasiz va kechikkan kursdoshga qisqa yozasiz. "
-            "Ish siljiydi, lekin u xabar sizni qo‘pol deb o‘qishi mumkin."
+            "Ish siljiydi, lekin u sizni qo‘pol deb o‘ylashi mumkin."
         ),
         strengths=[
-            "Maqsad. Natijani oldindan qo‘yib, qadamni shunga bog‘lashingiz mumkin.",
-            "Siljitish. To‘xtab qolgan ishni qayta yurgizishingiz mumkin.",
-            "Qaror. Variant ko‘p bo‘lsa, bittasini tanlab olishingiz mumkin.",
+            "Maqsad. Natijani oldindan qo‘yib, qadamni shunga bog‘laysiz.",
+            "Siljitish. To‘xtab qolgan ishni qayta yurgizasiz.",
+            "Qaror. Variant ko‘p bo‘lsa, bittasini tanlab olasiz.",
         ],
         challenges=[
             "To‘g‘ri gapni qattiq ohangda aytish",
-            "Sekinroq odamni susaygan deb o‘qish",
+            "Sekinroq odamni dangasa deb o‘ylash",
         ],
         others=_use(
             "Topshiriq yuborishdan oldin bitta yaxshi qadamni ham yozing.",
@@ -719,17 +719,17 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun bitta topshiriqdan oldin yaxshi qilingan joyini bir jumla qilib yozing.",
         motivation=(
-            "Tadbir yoki musobaqa yaqin bo‘lsa, siz kechasi ham ro‘yxat yuborishingiz mumkin. "
-            "Oddiy dars esa «natija yo‘q» bo‘lib, qo‘ldan kelmasligi mumkin. "
-            "Oddiy darsga ham bitta ko‘rinadigan natija qo‘ysangiz, u ham siljishi mumkin."
+            "Tadbir yoki musobaqa yaqin bo‘lsa, siz kechasi ham ro‘yxat yuborasiz. "
+            "Oddiy dars esa «natija yo‘q» bo‘lib, sizni qiziqtirmaydi. "
+            "Oddiy darsga ham bitta ko‘rinadigan natija qo‘ysangiz, u ham siljadi."
         ),
         work=(
-            "Aniq natija, qisqa qaror va mas’uliyati yozilgan ish sizga qulayroq kelishi mumkin. "
+            "Aniq natija, qisqa qaror va mas’uliyati yozilgan ish sizga qulay. "
             "Jamoa e’tiroz uchun vaqt qoldirsa, odamlar siz bilan yurishi osonroq bo‘ladi. "
-            "Faqat tezlik so‘raladigan joyda sifat va munosabat tushishi mumkin."
+            "Faqat tezlik so‘raladigan joyda sifat va munosabat tushadi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "aniq natija, qisqa qaror, yozilgan mas’uliyat, e’tiroz uchun vaqt."
         ),
         friendship=(
@@ -737,7 +737,7 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
             "Haftada bitta uchrashuvni natijasiz qoldiring: shunchaki yuring."
         ),
         relationship=(
-            "Yaqin odam yechimdan oldin eshitilishni xohlashi mumkin. "
+            "Yaqin odam maslahatdan oldin tinglashingizni xohlashi mumkin. "
             "Avval «eshitdim» deng, keyin qadamni ayting. Aks holda g‘amxo‘rlik buyruqdek tuyuladi."
         ),
         compatible=(
@@ -754,17 +754,17 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
     "ENTP": _entry(
         title="Siz — savol berib, boshqa yo‘l qidiradigan odamsiz.",
         summary=(
-            "Sizda tayyor javobga savol qo‘yib, boshqa yo‘l qidirish odat bo‘lishi mumkin. "
-            "Bahsda tez javob topishingiz mumkin. "
-            "Yangi g‘oya eski ishning mayda qismini surib qo‘yishi mumkin. "
-            "Tafsilot zerikarli bo‘lsa, uni boshqaga qoldirishingiz mumkin.\n\n"
+            "Siz tayyor javobga savol berib, boshqa yo‘l qidirasiz. "
+            "Bahsda tez javob topasiz. "
+            "Yangi g‘oya eski ishning mayda qismini surib qo‘yadi. "
+            "Tafsilot zerikarli bo‘lsa, uni boshqaga qoldirasiz.\n\n"
             "Masalan, referatning kirish qismi sizga qiziq. Manba ro‘yxati esa qoladi. "
             "Muhokamada g‘alaba qilasiz, lekin fayl kechasi ham ochiq turadi."
         ),
         strengths=[
-            "Savol. Tayyor javobning teshigini tez ko‘rishingiz mumkin.",
-            "Yo‘l. Tiqilib qolgan ishga boshqa variant taklif qilishingiz mumkin.",
-            "Muhokama. Qiyin mavzuni jonli qilib tushuntirishingiz mumkin.",
+            "Savol. Tayyor javobning kamchiligini tez ko‘rasiz.",
+            "Yangi yo‘l. To‘xtab qolgan ishga boshqa variant taklif qilasiz.",
+            "Muhokama. Qiyin mavzuni jonli qilib tushuntirasiz.",
         ],
         challenges=[
             "Yangi g‘oya uchun boshlangan ishning oxirini qoldirish",
@@ -777,30 +777,30 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun chala ishning bitta mayda qismini yoping, yangi g‘oyani ro‘yxatga yozing.",
         motivation=(
-            "Munozara yoki yangi mavzu bo‘lsa, kechgacha o‘tirishingiz mumkin. "
-            "Manba ro‘yxati va jild esa ochiq qolishi mumkin. "
-            "Mayda qismga alohida 10 daqiqa qo‘ysangiz, qiziq qism ham, hujjat ham tugashi mumkin."
+            "Munozara yoki yangi mavzu bo‘lsa, kechgacha o‘tirasiz. "
+            "Manba ro‘yxati va hujjat esa ochiq qoladi. "
+            "Mayda qismga alohida 10 daqiqa qo‘ysangiz, qiziq qism ham, hujjat ham tugaydi."
         ),
         work=(
-            "Savol qo‘yish, variant qidirish va qisqa muhokama bor ish sizga qulayroq kelishi mumkin. "
+            "Savol qo‘yish, variant qidirish va qisqa muhokama bor ish sizga qulay. "
             "Jamoa yakun uchun mayda ro‘yxatni alohida qadam qilsa, g‘oya qog‘ozda qoladi. "
-            "Cheksiz bahs muddatni yeyishi mumkin."
+            "Cheksiz bahs ko‘p vaqtni oladi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "ochiq savol, qisqa muhokama, yangi variant, alohida yoziladigan mayda qism."
         ),
         friendship=(
-            "Do‘st bilan bahslashish sizga o‘yindek kelishi mumkin. "
+            "Do‘st bilan bahslashish sizga o‘yindek keladi. "
             "U xafa bo‘lsa, avval uning jumlasini qaytaring, keyin hazil qiling."
         ),
         relationship=(
-            "Yaqin odam har gapingizni sinov deb o‘qimasin. Muhim mavzuda «hozir jiddiy aytayapman» deb boshlang. "
+            "Yaqin odam har gapingizni sinov deb tushunmasin. Muhim mavzuda «hozir jiddiy aytayapman» deb boshlang. "
             "Yangi reja taklif qilishdan oldin bugungi va’dani yoping."
         ),
         compatible=(
             "E’tirozni aytishdan oldin bitta kuchli joyni tan oling. "
-            "«Bu joy ishlaydi, mana bu joy teshik» desangiz, bahs yopilishi mumkin."
+            "«Bu joy ishlaydi, mana bu joyda kamchilik bor» desangiz, bahs yopiladi."
         ),
         difficult=_use(
             "Yangi g‘oya eski ishni suradi. Yechim: g‘oyani ro‘yxatga yozing, bugun mayda qismni yoping.",
@@ -810,22 +810,22 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         plan="1-kun: mayda qismni yoping. 7-kun: ro‘yxatdagi g‘oya bilan yopilgan ishni ajrating.",
     ),
     "ESFP": _entry(
-        title="Siz — hozirgi lahzani jonlantiradigan odamsiz.",
+        title="Siz — davraga quvonch olib kiradigan odamsiz.",
         summary=(
-            "Sizda odamlar orasida kayfni ko‘tarish va hozirgi vaziyatga tez qo‘shilish odat bo‘lishi mumkin. "
-            "Amaliy ishni darrov boshlashingiz mumkin. "
-            "Keyingi kunning mayda ro‘yxati esa qolib ketishi mumkin. "
-            "His kuchli bo‘lsa, xabar yoki qaror shoshilinch chiqishi mumkin.\n\n"
-            "Masalan, do‘stlar to‘satdan choyxona taklif qiladi. Siz borasiz va hamma kayfini ko‘tarasiz. "
+            "Siz odamlarning kayfiyatini ko‘tarasiz va har qanday davraga tez qo‘shilasiz. "
+            "Amaliy ishni darrov boshlaysiz. "
+            "Keyingi kunning mayda ro‘yxati esa qolib ketadi. "
+            "His kuchli bo‘lsa, xabar yoki qaror shoshilinch chiqadi.\n\n"
+            "Masalan, do‘stlar to‘satdan choyxona taklif qiladi. Siz borasiz va hamma kayfiyatini ko‘tarasiz. "
             "Ertasi kuni topshiriq ochilmaganini ko‘rasiz."
         ),
         strengths=[
-            "Hozirgi lahza. Yangi joyda odamni tez erkin qilishingiz mumkin.",
-            "Boshlash. Muhokama cho‘zilsa, ishni qo‘lga olishingiz mumkin.",
-            "Kayf. Qiyin kunda ham bitta yengil qadam topishingiz mumkin.",
+            "Hozirgi lahza. Yangi joyda odamni tez erkin qilasiz.",
+            "Boshlash. Muhokama cho‘zilsa, ishni qo‘lga olasiz.",
+            "Kayfiyat. Qiyin kunda ham bitta yengil qadam topasiz.",
         ],
         challenges=[
-            "Bugungi kayf ertangi mayda ishni surib qo‘yishi",
+            "Bugungi dam olish deb ertangi ishni surib qo‘yish",
             "Kuchli his bilan shoshilinch xabar yozish",
         ],
         others=_use(
@@ -835,17 +835,17 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun chiqishdan oldin ertangi bitta ishga 15 daqiqa qo‘ying.",
         motivation=(
-            "Do‘stlar chaqirsa, siz darrov qo‘shilib, kechasi quvnoq qaytishingiz mumkin. "
-            "Ertasi kuni esa jadval bo‘sh bo‘lib, ish og‘ir tuyulishi mumkin. "
-            "Chiqish oldidan 15 daqiqa qo‘yish ertalabki og‘irlikni yumshatishi mumkin."
+            "Do‘stlar chaqirsa, siz darrov qo‘shilib, kechasi quvnoq qaytasiz. "
+            "Ertasi kuni esa jadval bo‘sh bo‘lib, ish og‘ir tuyuladi. "
+            "Chiqish oldidan 15 daqiqa qo‘yish ertalabki og‘irlikni yumshatadi."
         ),
         work=(
-            "Odam bor, harakat bor va natijasi ko‘rinadigan ish sizga qulayroq kelishi mumkin. "
-            "Jamoa ertalabki uchta ishni yozsa, kayf ishni yeb qo‘ymasligi mumkin. "
-            "Uzoq yolg‘iz hisobot sizni tez charchatishi mumkin."
+            "Odam bor, harakat bor va natijasi ko‘rinadigan ish sizga qulay. "
+            "Jamoa ertalabki uchta ishni yozsa, ish ham qolib ketmaydi. "
+            "Uzoq yolg‘iz hisobot sizni tez charchatadi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "odam bor joy, ko‘rinadigan harakat, qisqa natija, ertalabki kichik ro‘yxat."
         ),
         friendship=(
@@ -854,33 +854,33 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         relationship=(
             "Yaqin odam tinch kechqurun kutsa, har safar yangi joy taklif qilmang. "
-            "Haftada bitta oddiy uy kechasi ham yaqinlikni ushlashi mumkin."
+            "Haftada bitta oddiy uy kechasi ham yaqinlikni ushlaydi."
         ),
         compatible=(
             "Xafa bo‘lganingizda xabarni darrov yubormang. 20 daqiqa kutib, bitta aniq jumla yozing. "
-            "«Hozir og‘ir, kechroq gaplashamiz» desangiz, kayf gapni buzmasligi mumkin."
+            "«Hozir og‘ir, kechroq gaplashamiz» desangiz, jahl gapni buzmaydi."
         ),
         difficult=_use(
-            "Chiqish ertangi ishni yeydi. Yechim: chiqishdan oldin 15 daqiqa qo‘ying.",
+            "Chiqish ertangi ishga xalaqit beradi. Yechim: chiqishdan oldin 15 daqiqa qo‘ying.",
             "His bilan xabar ketadi. Yechim: qoralang, 20 daqiqadan keyin yuboring.",
             "Kun bo‘sh qoladi. Yechim: ertalab uchta ishdan bittasini yozing.",
         ),
         plan="1-kun: chiqish oldidan 15 daqiqa qo‘ying. 7-kun: qaysi ish shu 15 daqiqada yopilganini belgilang.",
     ),
     "ESFJ": _entry(
-        title="Siz — guruh kayfini ushlab turadigan odamsiz.",
+        title="Siz — hamma haqida qayg‘uradigan odamsiz.",
         summary=(
-            "Sizda odam o‘zini qulay sezishi uchun mayda narsani eslab, guruhni bir joyda tutish odat bo‘lishi mumkin. "
-            "Mehmon, guruh ishi yoki oila yig‘inida tartib sizdan chiqishi mumkin. "
-            "Hamma rozi bo‘lsin deb, o‘z charchog‘ingizni yashirishingiz mumkin. "
-            "Minnatdorlik sezilmasa, kajingiz chiqishi mumkin.\n\n"
+            "Siz odamlar o‘zini qulay his qilishi uchun mayda narsalarni ham eslab qolasiz. "
+            "Mehmon, guruh ishi yoki oila yig‘inida tartib sizdan chiqadi. "
+            "Hamma rozi bo‘lsin deb, o‘z charchog‘ingizni yashirasiz. "
+            "Minnatdorlik sezilmasa, xafa bo‘lasiz.\n\n"
             "Masalan, tug‘ilgan kun dasturxoni uchun ro‘yxat, joy va kim nima olib kelishini siz yozasiz. "
             "Kechqurun hamma rahmat deydi, siz esa idish yuvib charchaysiz."
         ),
         strengths=[
-            "Eslab qolish. Guruhga nima kerakligini oldindan yozib qo‘yishingiz mumkin.",
-            "Mehmondo‘stlik. Yangi odamni davraga qo‘shishingiz mumkin.",
-            "Tartib. Tarqalgan tayyorgarlikni bitta ro‘yxatga yig‘ishingiz mumkin.",
+            "Eslab qolish. Guruhga nima kerakligini oldindan yozib qo‘yasiz.",
+            "Mehmondo‘stlik. Yangi odamni davraga qo‘shasiz.",
+            "Tartib. Tarqalgan tayyorgarlikni bitta ro‘yxatga yig‘asiz.",
         ],
         challenges=[
             "Hamma rozi bo‘lsin deb o‘z yukingizni oshirish",
@@ -893,30 +893,30 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun guruh ishidan bitta qatorni boshqa odamning yoniga yozing.",
         motivation=(
-            "Yig‘in yaqin bo‘lsa, siz kechasi ham ro‘yxat yuborishingiz mumkin. "
-            "Hech kim qo‘shilmasa, kajingiz chiqib, keyingi safar hammasini yana o‘zingiz olishingiz mumkin. "
+            "Yig‘in yaqin bo‘lsa, siz kechasi ham ro‘yxat yuborasiz. "
+            "Hech kim qo‘shilmasa, xafa bo‘lib, keyingi safar hammasini yana o‘zingiz olasiz. "
             "Ikki kishiga aniq qator bersangiz, yuk bo‘linadi."
         ),
         work=(
-            "Odam bilan, aniq mehmon yoki mijoz bor, tartibi yoziladigan ish sizga qulayroq kelishi mumkin. "
-            "Jamoa rahmatni va mas’uliyatni ochiq aytsa, siz ortiqcha yuk olmasligingiz mumkin. "
+            "Odam bilan, aniq mehmon yoki mijoz bor, tartibi yoziladigan ish sizga qulay. "
+            "Jamoa rahmatni va mas’uliyatni ochiq aytsa, siz ortiqcha yuk olmaysiz. "
             "Hamma sizdan kutadigan joyda charchoq tez yig‘iladi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "odam bilan ish, yozilgan ro‘yxat, bo‘lingan vazifa, ochiq rahmat."
         ),
         friendship=(
             "Do‘stlar sizni yig‘uvchi deb biladi. Siz ham ba’zan mehmon bo‘ling. "
-            "«Bu safar ro‘yxatni sen yoz» desangiz, do‘stlik tengroq turishi mumkin."
+            "«Bu safar ro‘yxatni sen yoz» desangiz, do‘stlik tengroq turadi."
         ),
         relationship=(
-            "Yaqin odam sizning mehnatingizni ko‘rmasligi mumkin, chunki siz jim qilasiz. "
+            "Yaqin odam mehnatingizni sezmay qolishi mumkin, chunki siz jim qilasiz. "
             "Bitta ishni ayting: «bugun men shuni qildim, endi dam olaman»."
         ),
         compatible=(
-            "Ichkarida qolgan kajni kechki xabarda ayting. "
-            "«Yordam kerak edi, jim qoldim» desangiz, keyingi safar yuk bo‘linishi mumkin."
+            "Ichingizda qolgan xafalikni kechki xabarda ayting. "
+            "«Yordam kerak edi, jim qoldim» desangiz, keyingi safar yuk bo‘linadi."
         ),
         difficult=_use(
             "Hammasini o‘zingiz qilasiz. Yechim: ro‘yxatda ikki kishiga qator yozing.",
@@ -928,17 +928,17 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
     "ESTJ": _entry(
         title="Siz — mas’uliyatli va tartibli odamsiz.",
         summary=(
-            "Sizda ish tarqasa, muddat va tartibni eslatish odat bo‘lishi mumkin. "
-            "Kim nima qilishini yozib qo‘ysangiz, guruh yurishi mumkin. "
-            "Tuzatishni maqtovdan oldin aytib yuborishingiz mumkin. "
-            "O‘z sur’atingizni boshqadan ham kutishingiz mumkin.\n\n"
+            "Siz ish tarqalib ketsa, muddat va tartibni eslatasiz. "
+            "Kim nima qilishini yozib qo‘ysangiz, guruh yuradi. "
+            "Tuzatishni maqtovdan oldin aytib yuborasiz. "
+            "O‘z sur’atingizni boshqadan ham kutasiz.\n\n"
             "Masalan, umumiy hujjatda kursdosh o‘z qatorini to‘ldirmaydi. "
-            "Siz eslatma yozasiz va kechqurun o‘zingiz to‘ldirasiz. Hujjat chiqadi, lekin ichingizda kaj qoladi."
+            "Siz eslatma yozasiz va kechqurun o‘zingiz to‘ldirasiz. Hujjat chiqadi, lekin ichingizda xafalik qoladi."
         ),
         strengths=[
-            "Muddat. Topshiriq qachon tugashini ushlab turishingiz mumkin.",
-            "Tartib. Tarqalgan ishni qatorlarga bo‘lib berishingiz mumkin.",
-            "Mas’uliyat. Aytgan ishni o‘z bo‘yningizga olishingiz mumkin.",
+            "Muddat. Topshiriq qachon tugashini ushlab turasiz.",
+            "Tartib. Tarqalgan ishni qatorlarga bo‘lib berasiz.",
+            "Mas’uliyat. Aytgan ishni o‘z bo‘yningizga olasiz.",
         ],
         challenges=[
             "Tuzatishni yaxshi tomondan oldin aytish",
@@ -951,30 +951,30 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         ),
         advice="Bugun tuzatish yozishdan oldin bitta aniq yaxshi narsani ayting.",
         motivation=(
-            "Muddat yaqin bo‘lsa, siz ro‘yxat yuborib, guruhni yurgizishingiz mumkin. "
-            "Hech kim qatorini yozmasa, kechasi hammasini o‘zingiz yopishingiz mumkin. "
-            "Bitta yaxshi jumla va aniq muddat eslatmani yumshatib, ishni baribir siljitishi mumkin."
+            "Muddat yaqin bo‘lsa, siz ro‘yxat yuborib, guruhni yurgizasiz. "
+            "Hech kim qatorini yozmasa, kechasi hammasini o‘zingiz yopasiz. "
+            "Bitta yaxshi jumla va aniq muddat eslatmani yumshatib, ishni baribir siljitadi."
         ),
         work=(
-            "Aniq muddat, tekshiriladigan natija va bo‘lingan vazifa bor ish sizga qulayroq kelishi mumkin. "
+            "Aniq muddat, tekshiriladigan natija va bo‘lingan vazifa bor ish sizga qulay. "
             "Jamoa sizning tartibingizni eshitsa, lekin ohangni ham ko‘rsa, odamlar yonida turadi. "
-            "Faqat nazorat so‘raladigan joyda kaj tez yig‘iladi."
+            "Faqat nazorat so‘raladigan joyda charchoq tez yig‘iladi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "aniq muddat, bo‘lingan vazifa, tekshiriladigan natija, qisqa yozma eslatma."
         ),
         friendship=(
-            "Do‘stlar sizni ishonchli deb bilishi mumkin, chunki vaqtingizda kelasiz. "
+            "Do‘stlar sizni ishonchli deb biladi, chunki vaqtingizda kelasiz. "
             "Ular kechiksa, avval sababini so‘rang, keyin keyingi aniq vaqtni yozing."
         ),
         relationship=(
-            "Yaqin odam tartibni nazorat deb o‘qishi mumkin. Bitta muhim qoidani ayting, mayda joyini qo‘yib bering. "
-            "«Menga vaqt muhim, qolganini sen tanla» desangiz, ohang yumshashi mumkin."
+            "Yaqin odam tartibni nazorat deb tushunishi mumkin. Bitta muhim qoidani ayting, mayda joyini qo‘yib bering. "
+            "«Menga vaqt muhim, qolganini sen tanla» desangiz, ohang yumshaydi."
         ),
         compatible=(
             "Tuzatish xabarida avval yaxshi joy, keyin o‘zgarish bo‘lsin. "
-            "«Jadval to‘g‘ri, mana bu qator bo‘sh» desangiz, odam yopilib qolmasligi mumkin."
+            "«Jadval to‘g‘ri, mana bu qator bo‘sh» desangiz, odam yopilib qolmaydi."
         ),
         difficult=_use(
             "Eslatma qattiq chiqadi. Yechim: oldiga bitta yaxshi jumla qo‘ying.",
@@ -984,19 +984,19 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         plan="1-kun: tuzatishdan oldin yaxshi jumla yozing. 7-kun: o‘zingiz yopmagan bitta qatorni belgilang.",
     ),
     "ESTP": _entry(
-        title="Siz — vaziyatni kechiktirmay hal qiladigan odamsiz.",
+        title="Siz — muammoni tez hal qiladigan odamsiz.",
         summary=(
-            "Sizda muammo chiqsa, kutmasdan yo‘l qidirish odat bo‘lishi mumkin. "
-            "Harakat bor joyda tez ochilishingiz mumkin. "
-            "Zerikarli mayda qism sizni to‘xtatishi mumkin. "
-            "Katta qarorda ham shu tezlikni ishlatsangiz, keyin tuzatish ko‘p bo‘lishi mumkin.\n\n"
+            "Siz muammo chiqsa, kutmasdan yo‘l qidirasiz. "
+            "Harakat bor joyda tez ochilasiz. "
+            "Zerikarli mayda qism sizni to‘xtatadi. "
+            "Katta qarorda ham shu tezlikni ishlatsangiz, keyin tuzatish ko‘p bo‘ladi.\n\n"
             "Masalan, guruh kechikib, zalni bron qilolmaydi. Siz boshqa joyni darrov topasiz. "
             "Yig‘ilish bo‘ladi, lekin kim to‘laydi va qanday boriladi yozilmaydi."
         ),
         strengths=[
-            "Tezlik. To‘xtab qolgan vaziyatda yo‘l topishingiz mumkin.",
-            "Jasorat. Yangi joyda birinchi bo‘lib gapirish yoki sinash mumkin.",
-            "Amaliyot. Nazariya cho‘zilsa, ishlaydigan variantni tekshirishingiz mumkin.",
+            "Tezlik. To‘xtab qolgan vaziyatda yo‘l topasiz.",
+            "Jasorat. Yangi joyda birinchi bo‘lib gapirasiz yoki sinab ko‘rasiz.",
+            "Amaliyot. Nazariya cho‘zilsa, ishlaydigan variantni tekshirasiz.",
         ],
         challenges=[
             "Mayda shartni yozmasdan keyingi ishga o‘tish",
@@ -1010,29 +1010,29 @@ PERSONALITY_RESULTS_UZ: dict[str, ResultCopy] = {
         advice="Bugun tez yechgan ishning uchta shartini yozing: kim, qachon, qancha.",
         motivation=(
             "Musobaqa yoki shoshilinch ish bo‘lsa, siz darrov joyidasiz. "
-            "Oddiy forma va mayda shart esa ochiq qolishi mumkin. "
+            "Oddiy forma va mayda shart esa ochiq qoladi. "
             "Ularga 20 daqiqa qo‘ysangiz, tez yechim ham tugagan hisoblanadi."
         ),
         work=(
-            "Harakat, tez natija va ozgina musobaqa bor ish sizga qulayroq kelishi mumkin. "
+            "Harakat, tez natija va ozgina musobaqa bor ish sizga qulay. "
             "Jamoa mayda shartni sizdan yozma so‘rasa, keyingi odam ham tushunadi. "
-            "Uzoq tayyorgarlik va cheksiz hujjat sizni chiqarib yuborishi mumkin."
+            "Uzoq tayyorgarlik va cheksiz hujjat sizni zeriktiradi."
         ),
         career=(
-            "Aniq kasb va’dasi emas. Sizga yengilroq kelishi mumkin bo‘lgan sharoit: "
+            "Bu aniq kasb nomi emas, sizga qulay ish sharoiti: "
             "tez natija, harakat, qisqa qaror, yozib qo‘yiladigan mayda shart."
         ),
         friendship=(
-            "Do‘stlar shoshilinch paytda sizni chaqirishi mumkin. "
+            "Do‘stlar shoshilinch paytda sizni chaqiradi. "
             "Oddiy kunda ham bitta xabar yozing, yaqinlik faqat muammoga bog‘lanib qolmasin."
         ),
         relationship=(
             "Yaqin odam reja va tinch vaqt kutsa, har safar yangi sarguzasht taklif qilmang. "
-            "Bitta oldindan yozilgan kechqurun ishonchni ushlashi mumkin."
+            "Bitta oldindan yozilgan kechqurun ishonchni ushlaydi."
         ),
         compatible=(
             "Qattiq javobdan oldin bir nafas oling va nima kerakligini raqam bilan ayting. "
-            "«Bugun shu summa, ertaga qolgani» desangiz, shoshilish adashishga aylanmasligi mumkin."
+            "«Bugun shu summa, ertaga qolgani» desangiz, u sizni to‘g‘ri tushunadi."
         ),
         difficult=_use(
             "Joy topiladi, shart yozilmaydi. Yechim: kim, qachon, qancha deb uchta qator yozing.",

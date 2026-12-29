@@ -14,16 +14,17 @@ from app.pdf import pdf_filename
 from app.personality.analytics_constants import (
     FEEDBACK_INTEREST_VALUES,
     FEEDBACK_RATING_VALUES,
+    INTENT_OPTIONS,
     INTENT_VALUES,
 )
 from app.personality.payment_code import payment_code_for_session
-from app.personality.result_personalization import build_result_profile
 from app.personality.result_guidance import (
     action_plan_text,
     get_growth_areas,
     premium_week_plan,
     resolve_focus_area,
 )
+from app.personality.result_personalization import build_compact_result, build_result_profile
 from app.personality.session_binding import (
     attach_dev_browser_if_enabled,
     bind_personality_session,
@@ -49,16 +50,20 @@ from app.personality.themes import (
     has_appearance_choice,
     theme_template_context,
 )
+from app.personality.type_profiles_uz import TYPE_PROFILES_UZ
+from app.personality.type_rarity import build_type_rarity
+from app.personality.type_story import build_type_story
 from app.personality.webapp_access import mark_webapp_bound
 from app.ratelimit import limiter as advice_limiter
 from app.repositories.personality_repository import PersonalityRepository
-from app.services import ai_advice_service, referral_service
+from app.services import ai_advice_service, daily_situation_service, referral_service
 from app.services.personality_scoring import personality_result_from_stored
 from app.services.personality_service import PersonalityService
 from app.services.premium_access import has_premium_access, trial_days_left
 from app.services.premium_payment_service import (
     PremiumPaymentService,
     format_price_uzs,
+    premium_bot_username,
     premium_deeplink_url,
     support_bot_public_url,
 )
@@ -352,12 +357,7 @@ def personality_intent_get(
         return RedirectResponse(url=f"/personality/test/{session.token}?q=0", status_code=303)
 
     ctx = _themed_context(session)
-    ctx["intent_options"] = [
-        ("strengths", "intent.option.strengths"),
-        ("career", "intent.option.career"),
-        ("self_understanding", "intent.option.self_understanding"),
-        ("curiosity", "intent.option.curiosity"),
-    ]
+    ctx["intent_options"] = INTENT_OPTIONS
     return templates.TemplateResponse(request, "personality/intent.html", ctx)
 
 
@@ -373,12 +373,7 @@ def personality_intent_post(
 
     if intent not in INTENT_VALUES:
         ctx = _themed_context(session)
-        ctx["intent_options"] = [
-            ("strengths", "intent.option.strengths"),
-            ("career", "intent.option.career"),
-            ("self_understanding", "intent.option.self_understanding"),
-            ("curiosity", "intent.option.curiosity"),
-        ]
+        ctx["intent_options"] = INTENT_OPTIONS
         ctx["intent_error"] = True
         return templates.TemplateResponse(request, "personality/intent.html", ctx, status_code=400)
 
@@ -482,6 +477,24 @@ def personality_loading(
     return templates.TemplateResponse(request, "personality/loading.html", ctx)
 
 
+def _daily_url(share_code: str) -> str | None:
+    """Kunlik vaziyatlarga Telegramda obuna bo'lish havolasi (bot sozlanmagan bo'lsa None)."""
+    username = premium_bot_username()
+    if not username or not share_code:
+        return None
+    return f"https://t.me/{username}?start=daily_{share_code}"
+
+
+def _rarity_context(repo, session, lang: str, name: str) -> dict | None:
+    """"Siz kabi odamlar" bloki: yetarli natija bo'lsa o'z statistikamiz, aks holda dunyo raqami."""
+    if not session.result_type or not name:
+        return None
+    type_count, total = repo.result_type_counts(session.result_type)
+    return build_type_rarity(
+        session.result_type, name=name, language=lang, type_count=type_count, total=total
+    )
+
+
 def _referral_context(db: Session, session, share_code: str, base_url: str) -> dict | None:
     """Natija sahifasidagi "do'st taklif qiling" bloki.
 
@@ -553,6 +566,8 @@ def personality_result(
     share_code = share_code_for_session(db, session)
     base_url = str(request.base_url).rstrip("/")
     share_url = f"{base_url}{share_path(share_code)}"
+    story_name = str(TYPE_PROFILES_UZ.get(session.result_type or "", {}).get("name", ""))
+    premium_price = daily_situation_service.premium_price_for_session(db, session.id, settings.premium_price)
     growth_pair = get_growth_areas(session.result_type or "", language=lang)
     focus_area = None
     growth_summaries: list[dict[str, str]] = []
@@ -596,6 +611,16 @@ def personality_result(
             "challenges": view["challenges"],
             "show_type_heading": profile["show_type_heading"],
             "preference_summary": profile["summary"],
+            "compact_result": build_compact_result(profile, lang),
+            "daily_url": _daily_url(share_code),
+            "invite_url": f"{base_url}/personality",
+            "rarity": _rarity_context(PersonalityRepository(db), session, lang, story_name),
+            "story": build_type_story(
+                session.result_type,
+                scores={key: getattr(session, f"{key}_score") for key in "eisntfjp"},
+                language=lang,
+                intent=session.intent,
+            ),
             "dimension_notes": profile["notes"],
             "preference_strengths": profile["strengths"],
             "strength_note": profile["strength_note"],
@@ -614,8 +639,10 @@ def personality_result(
             "ai_advice_count": settings.ai_advice_count,
             "advice_action_url": f"/personality/result/{token}/ai-advice",
             "payment_status": payment_status,
-            "premium_price": settings.premium_price,
-            "premium_price_display": format_price_uzs(settings.premium_price),
+            "premium_price": premium_price,
+            "premium_price_display": format_price_uzs(premium_price),
+            "premium_discount_percent": daily_situation_service.discount_percent_for_session(db, session.id),
+            "premium_full_price_display": format_price_uzs(settings.premium_price),
             "payment_card_number": settings.payment_card_number,
             "payment_card_holder": settings.payment_card_holder,
             "payment_support_configured": bool(deeplink_url or support_bot_url),

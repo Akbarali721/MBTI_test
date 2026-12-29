@@ -3,8 +3,10 @@
 Tie-break (when dimension totals are equal after weighted scoring):
 1. Compare sum of +3 ("strong") contributions per pole from answered items.
 2. If still tied, compare sum of +1 ("weak") contributions per pole.
-3. If still tied, a SHA-256 bit of `tie_salt` and the dimension picks a stored letter.
-   That letter is only a stable key. Equal totals stay low-confidence so the UI
+3. If still tied, the answer to the dimension's anchor question decides
+   (`tie_letters`, see `anchor_tie_letters`). Same answers always give the same type.
+4. Only when no anchor answer exists (old sessions), a SHA-256 bit of `tie_salt` picks
+   a stored letter. That letter is only a stable key. Equal totals stay low-confidence so the UI
    can describe the dimension as ambiguous.
 """
 
@@ -89,6 +91,7 @@ def _resolve_letter(
     weak_left: int,
     weak_right: int,
     tie_salt: str,
+    tie_letter: str | None = None,
 ) -> tuple[str, bool]:
     low_confidence = _is_low_confidence(left_score, right_score)
     if left_score > right_score:
@@ -105,6 +108,8 @@ def _resolve_letter(
         return left_letter, low_confidence
     if weak_right > weak_left:
         return right_letter, low_confidence
+    if tie_letter in (left_letter, right_letter):
+        return tie_letter, low_confidence
     # Stored letter only. Callers must treat low_confidence as an ambiguous dimension.
     if _stable_tie_letter(tie_salt, left_letter, right_letter) == left_letter:
         return left_letter, low_confidence
@@ -138,7 +143,9 @@ def calculate_personality_result(
     weak_j: int = 0,
     weak_p: int = 0,
     tie_salt: str = "",
+    tie_letters: dict[str, str] | None = None,
 ) -> PersonalityResult:
+    tie_letters = tie_letters or {}
     scores = PersonalityScores(e=e, i=i, s=s, n=n, t=t, f=f, j=j, p=p)
 
     e_letter, ei_low = _resolve_letter(
@@ -151,6 +158,7 @@ def calculate_personality_result(
         weak_left=weak_e,
         weak_right=weak_i,
         tie_salt=f"{tie_salt}:ei",
+        tie_letter=tie_letters.get("ei"),
     )
     s_letter, sn_low = _resolve_letter(
         s,
@@ -162,6 +170,7 @@ def calculate_personality_result(
         weak_left=weak_s,
         weak_right=weak_n,
         tie_salt=f"{tie_salt}:sn",
+        tie_letter=tie_letters.get("sn"),
     )
     t_letter, tf_low = _resolve_letter(
         t,
@@ -173,6 +182,7 @@ def calculate_personality_result(
         weak_left=weak_t,
         weak_right=weak_f,
         tie_salt=f"{tie_salt}:tf",
+        tie_letter=tie_letters.get("tf"),
     )
     j_letter, jp_low = _resolve_letter(
         j,
@@ -184,6 +194,7 @@ def calculate_personality_result(
         weak_left=weak_j,
         weak_right=weak_p,
         tie_salt=f"{tie_salt}:jp",
+        tie_letter=tie_letters.get("jp"),
     )
 
     result_type = e_letter + s_letter + t_letter + j_letter
@@ -195,6 +206,39 @@ def calculate_personality_result(
         tf=_pair_percent(t, f, "Mantiqiy (T)", "Hisliy (F)", low_confidence=tf_low),
         jp=_pair_percent(j, p, "Rejalovchi (J)", "Improvisatsiya (P)", low_confidence=jp_low),
     )
+
+
+# Har yo‘nalish uchun hal qiluvchi savollar: V3 dagi har yo‘nalishning birinchi savoli.
+def _anchor_texts() -> dict[str, str]:
+    from app.seed.personality_questions_uz_v3 import PERSONALITY_QUESTIONS_UZ_V3
+
+    firsts: dict[str, str] = {}
+    for text, dimension, _options in PERSONALITY_QUESTIONS_UZ_V3:
+        firsts.setdefault(dimension.value.lower(), text)
+    return {text: dim for dim, text in firsts.items()}
+
+
+_POLES = {"ei": ("e", "i"), "sn": ("s", "n"), "tf": ("t", "f"), "jp": ("j", "p")}
+
+
+def anchor_tie_letters(answers: list[tuple[str, dict[str, int]]]) -> dict[str, str]:
+    """Hal qiluvchi savolga berilgan javobdan har yo‘nalish uchun harf.
+
+    `answers`: (savol matni, variantning ballari {"e": 3, "i": 0, ...}).
+    Javob qaysi qutbga ball bersa, o‘sha harf qaytadi.
+    """
+    anchors = _anchor_texts()
+    letters: dict[str, str] = {}
+    for text, scores in answers:
+        dim = anchors.get(text)
+        if dim is None:
+            continue
+        left, right = _POLES[dim]
+        if scores.get(left, 0) > scores.get(right, 0):
+            letters[dim] = left.upper()
+        elif scores.get(right, 0) > scores.get(left, 0):
+            letters[dim] = right.upper()
+    return letters
 
 
 def personality_result_from_stored(

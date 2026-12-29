@@ -63,7 +63,7 @@ PERSONALITY_GROWTH_UZ: dict[str, tuple[GrowthArea, GrowthArea]] = {
                 (
                     "Kecha yozgan jumlani qayta o‘qing va hali ham shu natija kerakligini o‘zingizga ayting.",
                     "5 daqiqa",
-                    "Yo‘nalish o‘zgagan bo‘lsa, bugun bitta jumla bilan yangilaysiz.",
+                    "Yo‘nalish o‘zgargan bo‘lsa, bugun bitta jumla bilan yangilaysiz.",
                 ),
                 (
                     "Ishning keyingi kichik bo‘lagini bajaring.",

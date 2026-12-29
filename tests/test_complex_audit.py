@@ -182,7 +182,7 @@ def test_free_profile_follows_stored_scores_not_letter_alone(client):
         assert "gaplashib" in text or "afzal ko‘rishingiz mumkin" in text
         assert len(profile["strengths"]) <= 3
         assert len(profile["challenges"]) <= 2
-        assert "Tugashi:" in profile["today"]
+        assert "bugungi ish tayyor" in profile["today"]
 
     client.cookies.clear()
     tied = complete_session(client, option_index=0)
@@ -200,9 +200,9 @@ def test_free_profile_follows_stored_scores_not_letter_alone(client):
             language="uz",
         )
         assert profile["show_type_heading"] is False
-        assert "qat’iy xarakter xulosasi berilmaydi" in " ".join(profile["summary"])
-        assert profile["strengths"] == []
-        assert profile["challenges"] == []
+        assert len(profile["summary"]) == 4
+        assert len(profile["strengths"]) == 3
+        assert len(profile["challenges"]) == 2
 
 
 def test_close_gap_personalization_is_not_overconfident():
@@ -210,10 +210,10 @@ def test_close_gap_personalization_is_not_overconfident():
         e=9, i=7, s=9, n=7, t=18, f=4, j=18, p=4, language="uz"
     )
     assert profile["show_type_heading"] is False
-    assert "qat’iy xarakter xulosasi berilmaydi" in " ".join(profile["summary"])
-    # Faqat aniq (gap>2) yo‘nalishlar kuchli tomon sifatida chiqadi.
+    assert len(profile["summary"]) == 4
+    # Aniq yo‘nalishlar oldinda, ozgina ustunlari yumshoq gap bilan keyin chiqadi.
     assert all("title" in item for item in profile["strengths"])
-    assert len(profile["strengths"]) == 2
+    assert len(profile["strengths"]) == 3
 
 
 def test_opposite_answers_flip_free_summary(client):

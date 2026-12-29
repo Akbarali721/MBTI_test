@@ -432,6 +432,7 @@ class PremiumPaymentService:
 
         active = self.payments.get_active_for_session(session.id)
         if active:
+            self._apply_current_price(active, session.id)
             self.db.commit()
             self.db.refresh(active)
             return active
@@ -443,7 +444,7 @@ class PremiumPaymentService:
             telegram_user_id=session.telegram_user_id,
             telegram_username=session.telegram_username,
             telegram_first_name=session.telegram_first_name,
-            amount=settings.premium_price,
+            amount=self.price_for_session(session.id),
         )
         self.db.refresh(session)
         return payment
@@ -466,6 +467,7 @@ class PremiumPaymentService:
 
         if active is not None:
             self._sync_payment_user(active, telegram_user_id, telegram_username, telegram_first_name)
+            self._apply_current_price(active, session.id)
             self.db.commit()
             self.db.refresh(active)
             self.db.refresh(session)
@@ -476,10 +478,22 @@ class PremiumPaymentService:
             telegram_user_id=telegram_user_id,
             telegram_username=telegram_username,
             telegram_first_name=telegram_first_name,
-            amount=settings.premium_price,
+            amount=self.price_for_session(session.id),
         )
         self.db.refresh(session)
         return payment
+
+    def price_for_session(self, session_id: int) -> int:
+        """Premium narxi: kunlik vaziyatlar seriyasi chegirmasi bo'lsa, kamaytirilgan."""
+        from app.services.daily_situation_service import premium_price_for_session
+
+        return premium_price_for_session(self.db, session_id, settings.premium_price)
+
+    def _apply_current_price(self, payment: PaymentRequest, session_id: int) -> None:
+        """Chek hali yuborilmagan bo'lsa, so'rov narxini hozirgi narxga moslaydi
+        (masalan, so'rov ochilgandan keyin chegirma berilgan bo'lsa)."""
+        if payment.receipt_sent_at is None:
+            payment.amount = self.price_for_session(session_id)
 
     def _enqueue_admin_receipt(self, payment: PaymentRequest) -> None:
         """Chek haqida BARCHA moderatorlarga xabar (bittasi javob bermay qolmasin)."""

@@ -50,6 +50,39 @@
 </div>
 {% endif %}
 
+{% if daily_stats %}
+<h2 class="h6 text-muted text-uppercase mb-3">Kunlik vaziyatlar (qaytib kelish)</h2>
+<div class="row g-3 mb-3">
+  {% for label, value, hint in [
+    ("Faol obunachilar", daily_stats.active, "To‘xtatganlar: " ~ daily_stats.stopped),
+    ("Bugun javob berganlar", daily_stats.answered_today, ""),
+    ("So‘nggi 7 kunda", daily_stats.answered_7d, "kamida bitta javob bergan odam"),
+    ("7 kundan keyin ham qaytgan", (daily_stats.d7_rate ~ "%") if daily_stats.d7_rate is not none else "—",
+      daily_stats.d7_returned ~ " / " ~ daily_stats.d7_base ~ " kishi"),
+  ] %}
+  <div class="col-6 col-md-3">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <div class="text-muted small">{{ label }}</div>
+        <div class="fs-4 fw-semibold">{{ value }}</div>
+        {% if hint %}<div class="text-muted small">{{ hint }}</div>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<details class="mb-4">
+  <summary class="small text-muted">Kunlar bo‘yicha (javob bergan odamlar soni)</summary>
+  <table class="table table-sm mt-2 mb-0" style="max-width: 320px">
+    <tbody>
+      {% for day, people in daily_stats.last_days %}
+      <tr><td>{{ day.strftime('%d.%m') }}</td><td class="text-end">{{ people }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</details>
+{% endif %}
+
 <h2 class="h6 text-muted text-uppercase mb-3 mt-4">Test funnel</h2>
 <p class="text-muted small mb-2">
   Testni boshlagan sessiyalar bo‘yicha savol bosqichlari va chiqib ketish (drop-off) foizi.

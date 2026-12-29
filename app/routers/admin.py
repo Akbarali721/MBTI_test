@@ -44,7 +44,14 @@ from app.personality.user_feedback_constants import user_feedback_admin_label
 from app.ratelimit import limiter
 from app.repositories.admin_repository import AdminRepository
 from app.repositories.payment_repository import PaymentRepository
-from app.services import admin_service, audit_service, csv_export, notification_outbox, retention_service
+from app.services import (
+    admin_service,
+    audit_service,
+    csv_export,
+    daily_situation_service,
+    notification_outbox,
+    retention_service,
+)
 from app.services.admin_analytics_service import (
     DEFAULT_PAGE_SIZE,
     AdminAnalyticsService,
@@ -163,6 +170,7 @@ def admin_dashboard(
         {
             "stats": service.dashboard_stats(),
             "telegram_funnel": tg_service.funnel_stats(),
+            "daily_stats": daily_situation_service.admin_stats(db),
             "test_funnel": test_funnel,
             "growth": service.growth_stats(),
             # Bitta to'plam bo'lsa taqqoslashning ma'nosi yo'q.

@@ -4,6 +4,8 @@
 QUESTION_BANK_V1 = "A"
 # V2 — TZ-3B da kelishilgan savollar. Yangi sessiya shu to'plamga biriktiriladi.
 QUESTION_BANK_V2 = "V2"
+# V3 — sodda tildagi savollar. Yoqish: QUESTION_VARIANTS=V3 (avval `python -m app.seed --variant V3`).
+QUESTION_BANK_V3 = "V3"
 
 SESSION_QUESTION_COUNT = 24
 QUESTIONS_PER_DIMENSION = 6

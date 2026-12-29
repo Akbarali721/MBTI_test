@@ -25,8 +25,10 @@ from app.personality.constants import (
     MASTER_BANK_QUESTION_COUNT,
     QUESTION_BANK_V1,
     QUESTION_BANK_V2,
+    QUESTION_BANK_V3,
 )
 from app.seed.personality_questions_uz import PERSONALITY_QUESTIONS_UZ
+from app.seed.personality_questions_uz_v3 import PERSONALITY_QUESTIONS_UZ_V3
 from app.seed.personality_results_ru import get_result_copy_ru
 from app.seed.personality_results_uz import ResultCopy, get_result_copy
 
@@ -82,10 +84,12 @@ DIMENSION_POLES: dict[PersonalityDimension, tuple[str, str]] = {
 QuestionSeedRow = tuple[str, PersonalityDimension, list[str], str]
 
 
-def build_personality_question_bank() -> list[QuestionSeedRow]:
+def build_personality_question_bank(
+    source: list[tuple[str, PersonalityDimension, list[str]]] = PERSONALITY_QUESTIONS_UZ,
+) -> list[QuestionSeedRow]:
     """24 matndan 48 savol: har biri qarama-qarshi primary_pole bilan juft."""
     bank: list[QuestionSeedRow] = []
-    for text, dimension, option_texts in PERSONALITY_QUESTIONS_UZ:
+    for text, dimension, option_texts in source:
         left, right = DIMENSION_POLES[dimension]
         bank.append((text, dimension, option_texts, left))
         bank.append((text, dimension, list(reversed(option_texts)), right))
@@ -93,6 +97,15 @@ def build_personality_question_bank() -> list[QuestionSeedRow]:
 
 
 PERSONALITY_QUESTIONS_BANK = build_personality_question_bank()
+
+# O'z matniga ega to'plamlar. Ro'yxatda yo'q variant (A, V2, B...) asosiy bankni oladi.
+_VARIANT_BANKS: dict[str, list[QuestionSeedRow]] = {
+    QUESTION_BANK_V3: build_personality_question_bank(PERSONALITY_QUESTIONS_UZ_V3),
+}
+
+
+def question_bank_for(variant: str) -> list[QuestionSeedRow]:
+    return _VARIANT_BANKS.get(variant, PERSONALITY_QUESTIONS_BANK)
 
 OPTIONS_PER_QUESTION = 4
 
@@ -154,9 +167,8 @@ def _sync_options(
 def _sync_questions(db: Session, variant: str = DEFAULT_VARIANT) -> int:
     stmt = select(PersonalityQuestion).where(PersonalityQuestion.variant == variant)
     existing = {question.order_number: question for question in db.scalars(stmt).unique().all()}
-    for order, (text, dimension, option_texts, primary_pole) in enumerate(
-        PERSONALITY_QUESTIONS_BANK, start=1
-    ):
+    bank = question_bank_for(variant)
+    for order, (text, dimension, option_texts, primary_pole) in enumerate(bank, start=1):
         question = existing.pop(order, None)
         if question is None:
             question = PersonalityQuestion(
@@ -181,7 +193,7 @@ def _sync_questions(db: Session, variant: str = DEFAULT_VARIANT) -> int:
         question.is_active = False
 
     db.flush()
-    return len(PERSONALITY_QUESTIONS_BANK)
+    return len(bank)
 
 
 def _bank_is_current(db: Session, variant: str = DEFAULT_VARIANT) -> bool:

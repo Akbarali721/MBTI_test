@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ content.title }}{% endblock %}
+{% block title %}{% if story %}{{ story.name }} ({{ story.type }}){% else %}{{ content.title if show_type_heading else compact_result.portrait }}{% endif %}{% endblock %}
 {% block bootstrap_css %}{% endblock %}
 {% block bootstrap_js %}{% endblock %}
 {% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
@@ -18,7 +18,114 @@
   <article class="ref-card mbti-flow-card mbti-result-page">
     {% include "personality/partials/brand_logo.html" %}
 
-    <h1 class="mbti-flow-title">{% if show_type_heading %}{{ content.title }}{% else %}{{ t('result.mixed_heading') }}{% endif %}</h1>
+    {% if story %}
+    <h1 class="mbti-flow-title">Siz — «{{ story.name }}»</h1>
+    <p class="mbti-type-code">{{ story.type }}</p>
+    <p class="mbti-flow-text">{{ content.title }}</p>
+    <p class="mbti-story-lead">{{ story.ei_line }}</p>
+    <p class="mbti-flow-text mbti-flow-text--left">{{ story.intro }}</p>
+
+    <h2 class="mbti-section-title">Bu xuddi siz</h2>
+    <ul class="mbti-story-list">
+      {% for line in story.signs %}<li>{{ line }}</li>{% endfor %}
+    </ul>
+
+    {% if rarity %}
+    {% set invite_link = referral.url if referral else invite_url %}
+    <section class="mbti-rarity" aria-labelledby="mbti-rarity-title">
+      <p class="mbti-rarity__kicker">Siz kabi odamlar</p>
+      <h2 class="mbti-rarity__title" id="mbti-rarity-title">{{ rarity.label }}</h2>
+      <p class="mbti-rarity__line">{{ rarity.line }}</p>
+      <p class="mbti-rarity__comfort">{{ rarity.comfort }}</p>
+      <button type="button" class="mbti-rarity__invite" data-copy-target="rarity-invite-text"
+              data-copy-label="Do‘stingiz qaysi tip ekan? Havolani nusxalang"
+              data-copied-label="{{ t('payment.copied') }}"
+              data-copy-failed-label="{{ t('payment.copy_failed') }}">Do‘stingiz qaysi tip ekan? Havolani nusxalang</button>
+      <span id="rarity-invite-text" hidden>Men «{{ story.name }}» ekanman. Sen qaysi tip ekansan? Hayotiy vaziyatlar asosidagi testdan o‘t: {{ invite_link }}</span>
+      {% if rarity.source == 'world' %}
+      <p class="mbti-rarity__note">Raqam taxminiy: xorijiy tadqiqotlarga asoslangan. Xarakterim’dan o‘tganlar ko‘paygach, bu yerda o‘zimizning statistikamiz chiqadi.</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if story.focus %}
+    <section class="mbti-focus" aria-labelledby="mbti-focus-title">
+      <p class="mbti-focus-kicker">Siz tanlagan mavzu</p>
+      <h2 class="mbti-focus-title" id="mbti-focus-title">{{ story.focus.title }}</h2>
+      {% for label, text in story.focus.lines %}
+      <p><strong class="mbti-life-label">{{ label }}</strong>{{ text }}</p>
+      {% endfor %}
+      <p class="mbti-focus-action"><strong class="mbti-life-label mbti-life-label--good">Bugun qiling</strong>{{ story.focus.action }}</p>
+    </section>
+    {% endif %}
+
+    <h2 class="mbti-section-title">Kuchli tomonlaringiz</h2>
+    <div class="mbti-formed">
+      {% for title, text in story.strengths %}
+      <article class="mbti-formed-item"><h3>{{ title }}</h3><p>{{ text }}</p></article>
+      {% endfor %}
+    </div>
+
+    <h2 class="mbti-section-title">{{ compact_result.cards_heading }}</h2>
+    <div class="mbti-formed">
+      {% for card in compact_result.cards %}
+      <article class="mbti-formed-item mbti-life-card">
+        <h3>{{ card.trait }}</h3>
+        <p><strong class="mbti-life-label mbti-life-label--good">{{ compact_result.good_label }}</strong>{{ card.good }}</p>
+        <p><strong class="mbti-life-label mbti-life-label--harm">{{ compact_result.harm_label }}</strong>{{ card.harm }}</p>
+        <p><strong class="mbti-life-label">{{ compact_result.action_label }}</strong>{{ card.action }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <h2 class="mbti-section-title">Sizga mos kasblar</h2>
+    <div class="mbti-formed">
+      {% for name, why in (story.careers if is_premium else story.free_careers) %}
+      <article class="mbti-formed-item"><h3>{{ name }}</h3><p>{{ why[:1]|upper }}{{ why[1:] }}</p></article>
+      {% endfor %}
+    </div>
+    {% if is_premium and not (story.focus and story.focus.key == 'career') %}
+    <p class="mbti-flow-text mbti-flow-text--left"><strong>Sizga og‘ir keladi:</strong> {{ story.hard_work }}</p>
+    {% elif not is_premium and story.more_careers %}
+    <p class="mbti-premium-locked-note">Yana {{ story.more_careers|length }} ta kasb to‘liq natijada.</p>
+    {% endif %}
+    <p class="mbti-story-note">Bu kasblar sizga mos kelishi mumkin, lekin «faqat shu kasb» degani emas.</p>
+
+    {% if not story.focus %}
+    <h2 class="mbti-section-title">Bugun sinab ko‘ring</h2>
+    <p class="mbti-today">{{ story.today }}</p>
+    {% endif %}
+
+    {% if daily_url %}
+    <section class="mbti-daily" aria-labelledby="mbti-daily-title">
+      <p class="mbti-daily__kicker">Har kuni Telegramda</p>
+      <h2 class="mbti-daily__title" id="mbti-daily-title">☀️ Har kuni 3 ta hayotiy vaziyat</h2>
+      <p class="mbti-daily__text">Ertalab soat 9:00 da 3 ta vaziyat keladi. Javob berasiz va boshqalar, jumladan siz kabi «{{ story.name }}»lar nima tanlaganini ko‘rasiz. Har kuni kirsangiz, 🔥 seriyangiz o‘sadi.</p>
+      <a class="mbti-daily__button" href="{{ daily_url }}" target="_blank" rel="noopener">Telegramda boshlash</a>
+    </section>
+    {% endif %}
+    <div class="mbti-disclaimer">{{ t('result.disclaimer') }}</div>
+    {% elif not is_premium and compact_result is defined %}
+    <h1 class="mbti-flow-title">{{ compact_result.heading }}</h1>
+    <p class="mbti-flow-text">{{ content.title if show_type_heading else compact_result.portrait }}</p>
+
+    <h2 class="mbti-section-title">{{ compact_result.cards_heading }}</h2>
+    <div class="mbti-formed">
+      {% for card in compact_result.cards %}
+      <article class="mbti-formed-item mbti-life-card">
+        <h3>{{ card.trait }}</h3>
+        <p><strong class="mbti-life-label mbti-life-label--good">{{ compact_result.good_label }}</strong>{{ card.good }}</p>
+        <p><strong class="mbti-life-label mbti-life-label--harm">{{ compact_result.harm_label }}</strong>{{ card.harm }}</p>
+        <p><strong class="mbti-life-label">{{ compact_result.action_label }}</strong>{{ card.action }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <h2 class="mbti-section-title">{{ compact_result.tip_heading }}</h2>
+    <p class="mbti-today">{{ compact_result.tip }}</p>
+    <div class="mbti-disclaimer">{{ t('result.disclaimer') }}</div>
+    {% else %}
+    <h1 class="mbti-flow-title">{% if show_type_heading %}{{ content.title }}{% else %}{{ compact_result.portrait }}{% endif %}</h1>
 
     <div class="mbti-disclaimer">
       {{ t('result.disclaimer') }}
@@ -87,6 +194,8 @@
     <p class="mbti-today">{{ today_action }}</p>
     {% endif %}
 
+    {% endif %}
+
     <hr class="mbti-flow-divider">
 
     <h2 class="mbti-flow-title mbti-flow-title--sm">{{ t('result.premium_headline') }}</h2>
@@ -133,9 +242,50 @@
     {% endif %}
 
     {% if not is_premium %}
-    <p class="mbti-premium-locked-note">{{ t('result.locked_note') }}</p>
+    <p class="mbti-premium-locked-note">{% if compact_result is defined %}{{ compact_result.premium_note }}{% else %}{{ t('result.locked_note') }}{% endif %}</p>
     {% endif %}
 
+    {% if story %}
+    {% if is_premium %}
+    {% if not (story.focus and story.focus.key == 'money') %}
+    <div class="mbti-premium-card">
+      <h3>Pul bilan munosabatingiz</h3>
+      <p class="mbti-premium-body">{{ story.money }}</p>
+      <p class="mbti-premium-body"><strong>Maslahat:</strong> {{ story.money_tip }}</p>
+    </div>
+    {% endif %}
+    {% if not (story.focus and story.focus.key == 'family') %}
+    <div class="mbti-premium-card">
+      <h3>Oila va munosabatlar</h3>
+      <p class="mbti-premium-body">{{ story.relations }}</p>
+      <p class="mbti-premium-body"><strong>Oson til topishasiz:</strong> {{ story.easy_with }}</p>
+      <p class="mbti-premium-body"><strong>Qiyinroq:</strong> {{ story.hard_with }}</p>
+    </div>
+    {% endif %}
+    {% if not (story.focus and story.focus.key == 'stress') %}
+    <div class="mbti-premium-card">
+      <h3>Nima charchatadi va qanday tiklanasiz</h3>
+      <p class="mbti-premium-body"><strong>Charchatadi:</strong> {{ story.drains }}</p>
+      <p class="mbti-premium-body"><strong>Tiklaydi:</strong> {{ story.recharge }}</p>
+    </div>
+    {% endif %}
+    <div class="mbti-premium-card">
+      <h3>Ishda</h3>
+      <p class="mbti-premium-body"><strong>Rahbar bo‘lsangiz:</strong> {{ story.as_leader }}</p>
+      <p class="mbti-premium-body"><strong>Xodim bo‘lsangiz:</strong> {{ story.as_employee }}</p>
+    </div>
+    {% else %}
+    <ul class="mbti-list">
+      {% for item in story.locked %}<li>🔒 {{ item }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% elif not is_premium and compact_result is defined %}
+    <ul class="mbti-list">
+      {% for block in premium_blocks %}
+      <li>{{ block.title }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
     {% for block in premium_blocks %}
     {% if is_premium and week_plan and block.title_key == 'result.premium.actions' %}
     {% else %}
@@ -168,6 +318,8 @@
     {% endif %}
     {% endfor %}
 
+    {% endif %}
+
     {% include "personality/partials/ai_advice.html" %}
 
     {% if is_reviewing %}
@@ -192,7 +344,7 @@
     <div class="mbti-premium-cta">
       <h3 class="mbti-premium-cta__title">{{ t('result.cta_title') }}</h3>
       <p class="mbti-premium-cta__desc">{{ t('result.cta_desc') }}</p>
-      <p class="mbti-price">{{ premium_price_display }} {{ t('result.currency') }}</p>
+      <p class="mbti-price">{% if premium_discount_percent %}<s class="mbti-price__old">{{ premium_full_price_display }}</s> {% endif %}{{ premium_price_display }} {{ t('result.currency') }}</p>
       <p class="mbti-premium-cta__note">{{ t('result.cta_note') }}</p>
     </div>
     {% endif %}
@@ -215,6 +367,7 @@
       <button type="button" class="ref-cta {% if not referral or is_paid_premium or referral.progress.is_unlocked %}ref-cta--primary result-actions__primary{% else %}result-actions__outline{% endif %}" id="open-payment-modal" data-open-payment>
         {{ t('result.open_premium') }} — {{ premium_price_display }} {{ t('result.currency') }}
       </button>
+      {% if premium_discount_percent %}<p class="mbti-price__discount">🔥 Seriya sovg‘asi: −{{ premium_discount_percent }}% (odatdagi narx {{ premium_full_price_display }} {{ t('result.currency') }})</p>{% endif %}
       {% endif %}
       {# PDF faqat TO'LANGAN premiumda: yuklab olingan fayl sinov muddatidan keyin
          ham qo'lda qolardi, ya'ni mukofot amalda muddatsiz bo'lib ketardi. #}

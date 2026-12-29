@@ -15,9 +15,18 @@
     <div class="ref-alert" role="alert">{{ gender_error }}</div>
     {% endif %}
 
+    <h2 class="mbti-section-title">{{ t('instructions.learn_title') }}</h2>
+    <ul class="mbti-learn-list">
+      <li>{{ t('instructions.learn_1') }}</li>
+      <li>{{ t('instructions.learn_2') }}</li>
+      <li>{{ t('instructions.learn_3') }}</li>
+      <li>{{ t('instructions.learn_4') }}</li>
+    </ul>
+
+    <h2 class="mbti-section-title">{{ t('instructions.how_title') }}</h2>
     <ol class="mbti-prep-list">
-      <li>{{ t('common.no_wrong_answer') }}</li>
       <li>{{ t('instructions.point_closest') }}</li>
+      <li>{{ t('common.no_wrong_answer') }}</li>
       <li>{{ t('instructions.point_free') }}</li>
     </ol>
 

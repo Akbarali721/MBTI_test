@@ -2,7 +2,19 @@
 
 from __future__ import annotations
 
-INTENT_VALUES: frozenset[str] = frozenset({"strengths", "career", "self_understanding", "curiosity"})
+# Eski qiymatlar (strengths, self_understanding) saqlangan sessiyalar uchun qoladi.
+INTENT_VALUES: frozenset[str] = frozenset(
+    {"strengths", "career", "self_understanding", "curiosity", "family", "money", "stress"}
+)
+
+# Test boshida ko‘rsatiladigan variantlar: "Hozir sizni nima ko‘proq o‘ylantiryapti?"
+INTENT_OPTIONS: tuple[tuple[str, str], ...] = (
+    ("career", "intent.option.career"),
+    ("family", "intent.option.family"),
+    ("money", "intent.option.money"),
+    ("stress", "intent.option.stress"),
+    ("curiosity", "intent.option.curiosity"),
+)
 
 FEEDBACK_RATING_VALUES: frozenset[str] = frozenset({"very_accurate", "partly_accurate", "not_accurate"})
 
@@ -19,6 +31,9 @@ INTENT_ADMIN_LABELS: dict[str, str] = {
     "career": "Kasb/yo‘nalish",
     "self_understanding": "O‘zini tushunish",
     "curiosity": "Shunchaki qiziqish",
+    "family": "Oila va yaqinlar",
+    "money": "Pul",
+    "stress": "Charchoq va stress",
 }
 
 FEEDBACK_RATING_ADMIN_LABELS: dict[str, str] = {

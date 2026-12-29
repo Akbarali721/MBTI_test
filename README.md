@@ -94,6 +94,16 @@ python -m app.retention --apply --rule visited --max-rows 5000
 
 ### Savol toʻplamlari (A/B test)
 
+**V3 — sodda tildagi savollar.** Alohida toʻplam, V2 va eski javoblarga tegmaydi:
+
+```bash
+python -m app.seed --variant V3 --language uz --force --yes   # V3 savollari + yangi oʻzbekcha natija matni
+python -m app.seed --variant V3 --verify                      # 48 ta boʻlishi kerak
+```
+
+Soʻng `.env` da `QUESTION_VARIANTS=V3` (hammaga) yoki `QUESTION_VARIANTS=V2:50,V3:50` (solishtirish).
+V2 ga qaytish: `QUESTION_VARIANTS=V2`.
+
 ```bash
 python -m app.seed --variant B --yes     # B toʻplamini yuklash (soʻng uni tahrirlaysiz)
 ```

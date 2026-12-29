@@ -118,7 +118,8 @@ def test_legacy_a_variant_session_still_personalizes_premium(client, monkeypatch
     assert report.blocks[0].body
     page = client.get(f"/personality/result/{token}")
     assert page.status_code == 200
-    assert t("result.premium.brief", "uz") in page.text
+    # O‘zbekcha sahifa tipning to‘liq jonli natijasini ochadi.
+    assert "Pul bilan munosabatingiz" in page.text and "Maslahat:" in page.text
 
 
 def test_v2_variant_session_premium_personalization(client, monkeypatch):
